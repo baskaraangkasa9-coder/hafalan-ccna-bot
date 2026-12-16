@@ -1,0 +1,17 @@
+# Tracker Hafalan CCNA 200-301 — Bot Telegram Otomatis
+
+## Aturan Update Bertahap (WAJIB Setiap Selesai Lab Baru)
+Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41):
+1. Tambahkan 2–3 kartu bilingual (`lab`, `topic`, `en_q`, `id_q`, `answer`, `trick`, `vocab`) ke `Hafalan_CCNA_Master_Bilingual_Exam.json`.
+2. Pastikan format JSON valid dan HTML tag seimbang.
+3. Jalankan `git add . && git commit -m "Add Lab X flashcards" && git push origin main` agar otomatis masuk jadwal Telegram 5×/hari (`09:00, 12:00, 15:00, 18:00, 21:00 WIB`).
+
+## Status Lab yang Sudah Masuk Bot Telegram
+- [x] Lab 1 – Lab 5 (Batch 1 — Hari Ganjil)
+- [x] Lab 6 – Lab 10 (Batch 2 — Hari Genap)
+- [ ] Lab 11 – Lab 15 (DHCP Router, SVI, DHCP MLS, Trunk MLS, Port Security)
+- [ ] Lab 16 – Lab 20 (STP, PVST, Portfast, EtherChannel LACP/PAGP/L3)
+- [ ] Lab 21 – Lab 25 (Telnet/SSH Switch, Static Routing 1–2, OSPF 1)
+- [ ] Lab 26 – Lab 30 (OSPF 2, EIGRP, Standard ACL 1–2, Named Standard ACL)
+- [ ] Lab 31 – Lab 35 (ACL Telnet, Extended ACL 1–2, Static NAT, Dynamic NAT)
+- [ ] Lab 36 – Lab 41 (NAT Overload, Port Forwarding, GRE Tunnel, HSRP, IPv6, WLC)

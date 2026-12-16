@@ -173,7 +173,14 @@ def pick_scheduled_lab(master_cards, now_wib=None, github_schedule=""):
 
     all_labs = sorted({c["lab"] for c in master_cards})
     labs_per_day = len(SCHEDULE_HOURS_WIB)  # 5 lab per hari
-    batches = [all_labs[i : i + labs_per_day] for i in range(0, len(all_labs), labs_per_day)]
+    batches = []
+    for i in range(0, len(all_labs), labs_per_day):
+        chunk = all_labs[i : i + labs_per_day]
+        # Jika batch terakhir kurang dari 5 lab (misal baru selesai Lab 11),
+        # lengkapi jadi 5 lab terakhir agar tidak mengulang 1 lab 5x sehari!
+        if len(chunk) < labs_per_day and len(all_labs) >= labs_per_day:
+            chunk = all_labs[-labs_per_day:]
+        batches.append(chunk)
 
     day_offset = (now_wib.date() - START_DATE_WIB).days
     batch_idx = day_offset % len(batches)
