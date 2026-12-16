@@ -263,5 +263,29 @@
       ["default gateway", "di-folt geit-wei", "pintu keluar ke jaringan lain"],
       ["drop", "drop", "turun / berkurang"]
     ]
+  },
+  {
+    "lab": 11,
+    "topic": "DHCP Server di Router (Jurus P-N-D-D)",
+    "en_q": "What are the four main commands inside a Cisco router DHCP pool, and what are the four steps of the DHCP process?",
+    "id_q": "Apa 4 perintah utama di dalam DHCP Pool router Cisco, dan sebutkan 4 langkah proses DHCP?",
+    "answer": "4 Perintah (P-N-D-D): ip dhcp pool <NAMA>, network <NET> <MASK>, default-router <GW>, dns-server <DNS>. 4 Langkah DHCP: DORA (Discover, Offer, Request, Acknowledge). Cek klien: show ip dhcp binding.",
+    "trick": "Ingat Resepsionis Hotel (P-N-D-D): Pool (nama grup) -> Network (stok IP) -> Default-router (pintu keluar) -> Dns-server (buku telepon). Prosesnya: D-O-R-A!",
+    "vocab": [
+      ["pool", "pul", "wadah / kumpulan stok IP"],
+      ["binding", "bain-ding", "daftar IP yang sedang dipinjam"]
+    ]
+  },
+  {
+    "lab": 11,
+    "topic": "DHCP Excluded Address (Anti Ping Conflict)",
+    "en_q": "Which command on a Cisco router prevents the DHCP server from assigning IP addresses 10.10.10.1 through 10.10.10.10 to client PCs?",
+    "id_q": "Perintah apa di router Cisco untuk mencegah DHCP Server membagikan IP 10.10.10.1 sampai 10.10.10.10 ke PC klien?",
+    "answer": "ip dhcp excluded-address 10.10.10.1 10.10.10.10 (diketik di Global Configuration Mode).",
+    "trick": "Tanpa 'excluded-address', router mencoba membagikan IP-nya sendiri (.1) sampai muncul pesan '%DHCPD-4-PING_CONFLICT'! Exclude = kunci kamar bos biar tidak dibagikan.",
+    "vocab": [
+      ["exclude", "iks-klud", "mengecualikan / tidak diikutkan"],
+      ["conflict", "kon-flikt", "bentrok alamat IP"]
+    ]
   }
 ]
