@@ -2,14 +2,18 @@ name: Kirim Hafalan CCNA Harian ke Telegram
 
 on:
   schedule:
-    # 5x sehari (WIB = UTC+7):
-    # 09:00 WIB (02:00 UTC) -> Lab ke-1 hari ini
-    # 12:00 WIB (05:00 UTC) -> Lab ke-2 hari ini
-    # 15:00 WIB (08:00 UTC) -> Lab ke-3 hari ini
-    # 18:00 WIB (11:00 UTC) -> Lab ke-4 hari ini
-    # 21:00 WIB (14:00 UTC) -> Lab ke-5 hari ini
-    - cron: "0 2,5,8,11,14 * * *"
-  workflow_dispatch: # Tombol manual di GitHub untuk tes kapan saja
+    # 5x sehari (WIB = UTC+7), dipisah per baris agar eksak meski cron GitHub telat:
+    - cron: "0 2 * * *"   # 09:00 WIB -> Lab ke-1 hari ini
+    - cron: "0 5 * * *"   # 12:00 WIB -> Lab ke-2 hari ini
+    - cron: "0 8 * * *"   # 15:00 WIB -> Lab ke-3 hari ini
+    - cron: "0 11 * * *"  # 18:00 WIB -> Lab ke-4 hari ini
+    - cron: "0 14 * * *"  # 21:00 WIB -> Lab ke-5 hari ini
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: "Kosongkan untuk ikut jadwal otomatis, atau isi angka Lab (1-10)"
+        required: false
+        default: ""
 
 jobs:
   send-flashcards:
@@ -27,4 +31,6 @@ jobs:
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          GITHUB_SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_LAB: ${{ github.event.inputs.lab }}
         run: python3 kirim_hafalan_telegram.py --scheduled

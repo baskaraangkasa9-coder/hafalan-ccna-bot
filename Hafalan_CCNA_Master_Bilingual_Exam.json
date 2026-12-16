@@ -1,182 +1,267 @@
 [
   {
     "lab": 1,
-    "topic": "Lab 1 — Akses Perangkat Cisco & OSI Layer",
+    "topic": "Akses Perangkat Cisco (Console, Telnet, SSH)",
     "en_q": "What are the three main methods to access a Cisco CLI, and which remote protocol is secure?",
     "id_q": "Sebutkan 3 cara utama mengakses CLI Cisco, dan protokol remote mana yang aman?",
     "answer": "1) Console Port (kabel fisik lokal), 2) Telnet (TCP 23 — tidak aman/plaintext), 3) SSH (TCP 22 — AMAN karena terenkripsi).",
     "trick": "Console = colok langsung. Telnet 23 = Teks polos (bocor). SSH 22 = Secure/Sandi (terenkripsi).",
-    "vocab": "secure (si-kyur) = aman | encrypted (en-krip-ted) = terenkripsi"
+    "vocab": [
+      ["secure", "si-kyur", "aman"],
+      ["encrypted", "en-krip-ted", "terenkripsi"],
+      ["plaintext", "plein-tekst", "teks biasa tanpa enkripsi"]
+    ]
   },
   {
     "lab": 1,
-    "topic": "Lab 1 — OSI Model (Layer 1–4)",
+    "topic": "OSI Model (Layer 1 sampai Layer 4)",
     "en_q": "Which OSI layer is responsible for logical addressing (IP) and routing packets between different networks?",
     "id_q": "Layer OSI mana yang bertanggung jawab atas pengalamatan logis (IP) dan routing paket antar jaringan yang berbeda?",
     "answer": "Layer 3 (Network Layer). Perangkat utamanya: Router. Protokol utamanya: IP (IPv4/IPv6).",
-    "trick": "Urutan bawah: 1=Kabel (Physical), 2=MAC/Switch (Data Link), 3=IP/Router (Network), 4=Port/TCP-UDP (Transport).",
-    "vocab": "responsible (ri-spon-si-bel) = bertanggung jawab | logical addressing = pengalamatan logis"
+    "trick": "Hafal urutan dari bawah: 1=Kabel (Physical), 2=MAC/Switch (Data Link), 3=IP/Router (Network), 4=Port/TCP-UDP (Transport).",
+    "vocab": [
+      ["responsible", "ri-spon-si-bel", "bertanggung jawab"],
+      ["logical addressing", "lo-ji-kel e-dre-sing", "pengalamatan logis (IP)"]
+    ]
   },
   {
     "lab": 2,
-    "topic": "Lab 2 — Transport Layer (TCP vs UDP)",
+    "topic": "Transport Layer — TCP vs UDP",
     "en_q": "What is the main difference between TCP and UDP at Layer 4?",
-    "id_q": "Apa perbedaan utama antara TCP dan UDP di Layer 4?",
-    "answer": "TCP = connection-oriented (3-way handshake: SYN, SYN-ACK, ACK), reliable (ada ACK & kirim ulang jika hilang). UDP = connectionless, best-effort, cepat untuk real-time (suara/video/DNS).",
+    "id_q": "Apa perbedaan utama antara TCP dan UDP pada OSI Layer 4?",
+    "answer": "TCP = connection-oriented (3-way handshake: SYN, SYN-ACK, ACK), reliable (ada ACK & kirim ulang). UDP = connectionless, best-effort, lebih cepat untuk real-time (suara/video).",
     "trick": "TCP = 'Teliti & Cek Paket' (pasti sampai). UDP = 'Udah Dek, Peduli amat' (ngebut buat telpon/streaming).",
-    "vocab": "reliable (ri-lai-e-bel) = andal | connectionless = tanpa koneksi awal"
+    "vocab": [
+      ["reliable", "ri-lai-e-bel", "andal / terjamin sampai"],
+      ["connectionless", "ke-nek-syen-les", "tanpa koneksi awal"]
+    ]
   },
   {
     "lab": 2,
-    "topic": "Lab 2 — Port Numbers & Traffic Types",
-    "en_q": "Match these essential CCNA ports (SSH, Telnet, DNS, TFTP, HTTP, HTTPS) and explain how a router handles broadcast traffic.",
-    "id_q": "Sebutkan nomor port wajib CCNA (SSH, Telnet, DNS, TFTP, HTTP, HTTPS) dan bagaimana Router menangani trafik Broadcast?",
-    "answer": "SSH=22, Telnet=23, DNS=53 (TCP/UDP), TFTP=69 (UDP), HTTP=80, HTTPS=443. Router MEMBLOKIR Broadcast antar jaringan (memisah Broadcast Domain).",
-    "trick": "22 (SSH) & 23 (Telnet) sebelahan. Web 80, Gembok 443. Router = Satpam anti-Broadcast Storm!",
-    "vocab": "handle (hen-del) = menangani | by default = secara bawaan pabrik"
+    "topic": "Nomor Port Wajib Ujian CCNA",
+    "en_q": "What are the default port numbers and transport protocols for SSH, Telnet, DNS, TFTP, HTTP, and HTTPS?",
+    "id_q": "Berapa nomor port bawaan dan protokol transport untuk SSH, Telnet, DNS, TFTP, HTTP, dan HTTPS?",
+    "answer": "SSH=TCP 22 | Telnet=TCP 23 | DNS=TCP/UDP 53 | TFTP=UDP 69 | HTTP=TCP 80 | HTTPS=TCP 443.",
+    "trick": "22 (SSH aman) sebelahan sama 23 (Telnet polos). Web biasa 80, Web gembok (HTTPS) 443. DNS = 53 (pakai TCP & UDP).",
+    "vocab": [
+      ["default", "di-folt", "bawaan standar"],
+      ["protocol", "pro-to-kol", "aturan komunikasi jaringan"]
+    ]
+  },
+  {
+    "lab": 2,
+    "topic": "Tipe Trafik — Unicast, Broadcast, Multicast",
+    "en_q": "How does a router handle Layer 2/Layer 3 broadcast traffic by default?",
+    "id_q": "Bagaimana perilaku Router terhadap lalu lintas Broadcast secara bawaan?",
+    "answer": "Router MEMBLOKIR (tidak meneruskan) paket Broadcast antar jaringan. Router memisahkan Broadcast Domain.",
+    "trick": "Unicast = 1-ke-1 (Japri) | Broadcast = 1-ke-Semua (Toa, diblokir Router!) | Multicast = 1-ke-Grup (Saluran TV/Radio, Kelas D 224–239).",
+    "vocab": [
+      ["handle", "hen-del", "menangani"],
+      ["by default", "bai di-folt", "secara bawaan pabrik"]
+    ]
   },
   {
     "lab": 3,
-    "topic": "Lab 3 — Perintah Dasar Cisco IOS (RAM vs NVRAM)",
+    "topic": "Perintah Dasar Cisco IOS (RAM vs NVRAM)",
     "en_q": "Which command saves the active configuration in RAM to NVRAM so it is not lost after a reboot?",
     "id_q": "Perintah apa yang menyimpan konfigurasi aktif di RAM ke NVRAM agar tidak hilang saat perangkat restart?",
-    "answer": "copy running-config startup-config (singkat: copy run start atau wr). Dari mode config pakai: do copy run start.",
+    "answer": "copy running-config startup-config (singkat: copy run start atau wr). Jika sedang di mode config pakai: do copy run start.",
     "trick": "RAM = Running-config (sementara, hilang jika mati lampu). NVRAM = Startup-config (permanen).",
-    "vocab": "active (ek-tif) = sedang aktif | reboot = nyalakan ulang"
+    "vocab": [
+      ["active", "ek-tif", "sedang berjalan/aktif"],
+      ["reboot", "ri-but", "nyalakan ulang perangkat"]
+    ]
   },
   {
     "lab": 3,
-    "topic": "Lab 3 — Cisco IOS Anti-Hang Typo",
+    "topic": "Cisco IOS — Anti Macet Salah Ketik",
     "en_q": "Which global configuration command prevents a Cisco device from attempting a DNS lookup when a mistyped command is entered?",
     "id_q": "Perintah global config apa yang mencegah Cisco macet ('Translating ... 255.255.255.255') saat salah ketik?",
-    "answer": "no ip domain-lookup (atau tekan Ctrl+Shift+6 untuk membatalkan saat sedang macet).",
+    "answer": "no ip domain-lookup (atau tekan Ctrl+Shift+6 untuk membatalkan saat layar sedang macet).",
     "trick": "Muncul 'Translating ...'? Langsung ingat matikan DNS lookup pakai 'no ip domain-lookup'!",
-    "vocab": "prevents (pri-vents) = mencegah | mistyped = salah ketik"
+    "vocab": [
+      ["prevents", "pri-vents", "mencegah"],
+      ["mistyped", "mis-taipt", "salah ketik"]
+    ]
   },
   {
     "lab": 4,
-    "topic": "Lab 4 — IPv4 Address Classes (Tabel Sakti)",
+    "topic": "Tabel Sakti Kelas IPv4 (A, B, C, D, E)",
     "en_q": "What are the first-octet ranges and default subnet masks for Class A, B, and C IPv4 addresses?",
     "id_q": "Berapa rentang oktet pertama dan subnet mask bawaan untuk IPv4 Kelas A, B, dan C?",
     "answer": "Kelas A: 1–126 (/8, 255.0.0.0) | Kelas B: 128–191 (/16, 255.255.0.0) | Kelas C: 192–223 (/24, 255.255.255.0). (127 = Loopback, 224–239 = Multicast Kelas D).",
-    "trick": "Hafal batas atasnya: 126 - 191 - 223! Angka 127 bolong karena khusus Loopback.",
-    "vocab": "range (reinj) = rentang | octet (ok-tet) = blok 8-bit angka IP"
+    "trick": "Hafal batas atasnya saja: 126 – 191 – 223! Angka 127 bolong karena khusus Loopback.",
+    "vocab": [
+      ["range", "reinj", "rentang nilai"],
+      ["octet", "ok-tet", "blok 8-bit angka IP"]
+    ]
   },
   {
     "lab": 4,
-    "topic": "Lab 4 — Private IPv4 Addresses (RFC 1918)",
+    "topic": "Private IPv4 Addresses (RFC 1918)",
     "en_q": "Which three IPv4 address ranges are reserved for private networks and not routable on the public internet?",
     "id_q": "Tiga rentang alamat IPv4 mana yang dicadangkan untuk jaringan lokal (Private) dan tidak bisa dirutekan ke internet publik?",
     "answer": "Kelas A: 10.0.0.0–10.255.255.255 | Kelas B: 172.16.0.0–172.31.255.255 | Kelas C: 192.168.0.0–192.168.255.255.",
     "trick": "Private IP = 'Plat Nomor Dalam Pabrik'. Bebas dipakai di kantor/rumah, tapi dicegat di jalan tol internet!",
-    "vocab": "reserved (ri-zervd) = dicadangkan | routable (rau-te-bel) = dapat dirutekan"
+    "vocab": [
+      ["reserved", "ri-zervd", "dicadangkan"],
+      ["routable", "rau-te-bel", "dapat dirutekan"]
+    ]
+  },
+  {
+    "lab": 4,
+    "topic": "Subnet Mask & Slash Notation (CIDR)",
+    "en_q": "What is the purpose of a subnet mask, and what does '/24' represent in slash notation?",
+    "id_q": "Apa fungsi utama Subnet Mask, dan apa arti '/24' dalam penulisan Slash Notation?",
+    "answer": "Memisahkan bagian Network (angka biner 1) dan bagian Host (angka biner 0). '/24' berarti ada 24 bit angka 1 (= 255.255.255.0, maksimal 254 host).",
+    "trick": "Biner 1 = Nama Jalan (Network). Biner 0 = Nomor Rumah (Host). Hitung jumlah angka 1 = itulah angka Slash (/8, /16, /24)!",
+    "vocab": [
+      ["represent", "re-pri-zent", "mewakili"],
+      ["portion", "por-syen", "bagian"]
+    ]
   },
   {
     "lab": 5,
-    "topic": "Lab 5 — Virtual LAN (VLAN) & Broadcast Domain",
+    "topic": "Virtual LAN (VLAN) & Broadcast Domain",
     "en_q": "What is the primary purpose of implementing VLANs on a Layer 2 switch?",
     "id_q": "Apa tujuan utama dari penerapan VLAN pada sebuah Switch Layer 2?",
     "answer": "To logically segment a network into separate broadcast domains (memisahkan 1 switch fisik secara logis menjadi beberapa broadcast domain terpisah).",
     "trick": "1 VLAN = 1 Ruangan Sekat = 1 Broadcast Domain = 1 Subnet. Beda VLAN tidak bisa ping meski IP satu subnet!",
-    "vocab": "primary purpose = tujuan utama | logically segment = memisahkan secara logis"
+    "vocab": [
+      ["primary purpose", "prai-me-ri per-pes", "tujuan utama"],
+      ["logically segment", "lo-ji-ke-li seg-ment", "memisahkan secara logis"]
+    ]
   },
   {
     "lab": 5,
-    "topic": "Lab 5 — Default VLAN & Access Port",
+    "topic": "Default VLAN & Access Port",
     "en_q": "Which VLAN do all switch ports belong to by default, and which commands assign port Fa0/1 to VLAN 10 as an access port?",
     "id_q": "Semua port switch masuk VLAN mana secara bawaan, dan perintah apa untuk memasukkan Fa0/1 ke VLAN 10 sebagai Access Port?",
     "answer": "Default: VLAN 1 (tidak bisa dihapus). Perintah: interface fa0/1 -> switchport mode access -> switchport access vlan 10. Verifikasi: show vlan brief.",
-    "trick": "Access Port = 1 port hanya untuk 1 VLAN (biasanya ke PC/printer, frame untagged).",
-    "vocab": "assign (e-sain) = menetapkan | belong to = termasuk milik"
+    "trick": "Access Port = 1 port hanya untuk 1 VLAN (biasanya ke PC/printer, frame dikirim tanpa tag/untagged).",
+    "vocab": [
+      ["assign", "e-sain", "menetapkan / memasukkan"],
+      ["belong to", "bi-long tu", "termasuk milik"]
+    ]
   },
   {
     "lab": 6,
-    "topic": "Lab 6 — VLAN Trunking & IEEE 802.1Q Tagging",
+    "topic": "VLAN Trunking & IEEE 802.1Q Tagging",
     "en_q": "How does IEEE 802.1Q identify which VLAN an Ethernet frame belongs to across a trunk link?",
     "id_q": "Bagaimana standar IEEE 802.1Q mengidentifikasi asal VLAN sebuah frame Ethernet saat melintasi jalur trunk?",
-    "answer": "By inserting a 4-byte VLAN tag (12-bit VLAN ID) into the Ethernet frame header. Aktifkan dengan: switchport mode trunk. Verifikasi: show interfaces trunk.",
-    "trick": "Trunk = Jalan Tol 1 kabel untuk banyak VLAN! 802.1Q = stiker bagasi 4-byte. Catatan: port Trunk akan HILANG dari 'show vlan brief'!",
-    "vocab": "carry (ke-ri) = membawa | insert (in-sert) = menyisipkan"
+    "answer": "By inserting a 4-byte VLAN tag (12-bit VLAN ID) into the Ethernet frame header. Aktifkan: switchport mode trunk. Verifikasi: show interfaces trunk.",
+    "trick": "Trunk = Jalan Tol 1 kabel untuk banyak VLAN! 802.1Q = stiker bagasi 4-byte. Ingat: port Trunk akan HILANG dari 'show vlan brief'!",
+    "vocab": [
+      ["carry", "ke-ri", "membawa"],
+      ["insert", "in-sert", "menyisipkan"]
+    ]
   },
   {
     "lab": 6,
-    "topic": "Lab 6 — Native VLAN & Mismatch",
+    "topic": "Native VLAN & Mismatch",
     "en_q": "Which VLAN is transmitted untagged across an 802.1Q trunk by default, and what happens if both ends do not match?",
     "id_q": "VLAN mana yang dikirim tanpa tag melewati trunk 802.1Q secara bawaan, dan apa yang terjadi jika kedua ujung switch tidak sama?",
     "answer": "Native VLAN (default: VLAN 1). Jika berbeda di kedua ujung, muncul error %CDP-4-NATIVE_VLAN_MISMATCH dan berisiko kebocoran trafik antar-VLAN.",
     "trick": "Native = 'Polosan' (tanpa tag). Wajib SAMA di kedua ujung kabel! Kalau SW1=10 dan SW2=1, langsung teriak MISMATCH.",
-    "vocab": "untagged (an-tegd) = tanpa tag | mismatch (mis-mec) = ketidaksesuaian"
+    "vocab": [
+      ["untagged", "an-tegd", "tanpa tag"],
+      ["mismatch", "mis-mec", "ketidaksesuaian"]
+    ]
   },
   {
     "lab": 7,
-    "topic": "Lab 7 — Allowed Trunk (Pembatasan VLAN)",
+    "topic": "Allowed Trunk (Pembatasan VLAN)",
     "en_q": "By default, which VLANs are allowed across a Cisco trunk link, and why should we restrict them?",
     "id_q": "Secara bawaan VLAN berapa saja yang diizinkan lewat trunk Cisco, dan mengapa kita harus membatasinya?",
-    "answer": "Default: VLAN 1–1005 (semua VLAN). Harus dibatasi (misal: switchport trunk allowed vlan 10,20) demi keamanan (security) dan mengurangi broadcast tidak perlu.",
-    "trick": "Default trunk = buka semua pintu (1-1005). Tutup pintu yang tidak perlu agar aman!",
-    "vocab": "restrict (ri-strikt) = membatasi | required (ri-kwai-erd) = dibutuhkan"
+    "answer": "Default: VLAN 1–1005 (semua VLAN). Harus dibatasi (contoh: switchport trunk allowed vlan 10,20) demi keamanan dan mengurangi broadcast tidak perlu.",
+    "trick": "Default trunk = buka semua pintu (1–1005). Tutup pintu yang tidak perlu agar jaringan aman!",
+    "vocab": [
+      ["restrict", "ri-strikt", "membatasi"],
+      ["required", "ri-kwai-erd", "dibutuhkan"]
+    ]
   },
   {
     "lab": 7,
-    "topic": "Lab 7 — Jebakan Maut 'add' vs Overwrite",
+    "topic": "Jebakan Maut 'add' vs Overwrite",
     "en_q": "Trunk Fa0/1 currently allows VLANs 10 and 20. Which command adds VLAN 30 without disrupting existing VLANs?",
     "id_q": "Trunk Fa0/1 saat ini mengizinkan VLAN 10 dan 20. Perintah mana untuk menambah VLAN 30 tanpa memutus VLAN 10 & 20?",
-    "answer": "switchport trunk allowed vlan add 30. (JANGAN lupa kata 'add'! Untuk menghapus 1 VLAN pakai 'remove').",
+    "answer": "switchport trunk allowed vlan add 30 (WAJIB pakai 'add'! Untuk menghapus 1 VLAN pakai 'remove').",
     "trick": "Tanpa kata 'add' = MENIMPA (overwrite) daftar lama → VLAN 10 & 20 langsung PUTUS (Outage)!",
-    "vocab": "without disrupting = tanpa mengganggu | overwrite (ou-ver-rait) = menimpa"
+    "vocab": [
+      ["without disrupting", "wi-daut dis-rap-ting", "tanpa mengganggu"],
+      ["overwrite", "ou-ver-rait", "menimpa data lama"]
+    ]
   },
   {
     "lab": 8,
-    "topic": "Lab 8 — Dynamic Trunking Protocol (DTP)",
+    "topic": "Dynamic Trunking Protocol (DTP)",
     "en_q": "What happens when two connected Cisco switch ports are both configured as 'switchport mode dynamic auto'?",
     "id_q": "Apa yang terjadi jika dua port switch Cisco yang saling terhubung keduanya diset 'switchport mode dynamic auto'?",
     "answer": "They DO NOT form a trunk link; both remain as static access ports.",
-    "trick": "Rumus Sakti DTP: Trunk cuma jadi kalau (1) TIDAK ada 'access', DAN (2) minimal ada 1 yang aktif ngajak ('trunk' atau 'desirable'). Auto + Auto = dua-duanya pemalu → jadi Access!",
-    "vocab": "negotiate (ni-go-shi-eit) = bernegosiasi | remain = tetap menjadi"
+    "trick": "Rumus Sakti 2 Syarat DTP: Trunk cuma jadi kalau (1) TIDAK ada 'access', DAN (2) minimal 1 sisi 'trunk' atau 'desirable'. Auto + Auto = pemalu semua → Access!",
+    "vocab": [
+      ["negotiate", "ni-go-shi-eit", "bernegosiasi"],
+      ["remain", "ri-mein", "tetap menjadi"]
+    ]
   },
   {
     "lab": 8,
-    "topic": "Lab 8 — Administrative vs Operational & Security DTP",
+    "topic": "Administrative vs Operational Mode & Keamanan DTP",
     "en_q": "What is the difference between Administrative Mode and Operational Mode, and which command disables DTP negotiation?",
     "id_q": "Apa beda Administrative Mode vs Operational Mode di 'show interface switchport', dan perintah apa untuk mematikan DTP?",
-    "answer": "Administrative = mode yang kita setting. Operational = status nyata yang sedang jalan. Matikan DTP dengan: switchport nonegotiate.",
+    "answer": "Administrative = mode yang kita setting. Operational = status nyata yang berjalan saat ini. Matikan DTP dengan: switchport nonegotiate.",
     "trick": "Administrative = Keinginan, Operational = Kenyataan. Matikan DTP = 'no' + 'negotiate' → 'switchport nonegotiate'!",
-    "vocab": "disable (dis-ei-bel) = menonaktifkan | operational = yang nyata beroperasi"
+    "vocab": [
+      ["disable", "dis-ei-bel", "menonaktifkan"],
+      ["operational", "o-pe-rei-sye-nel", "yang nyata beroperasi"]
+    ]
   },
   {
     "lab": 9,
-    "topic": "Lab 9 — VTP (Server, Transparent, Client)",
+    "topic": "VTP — 3 Mode (Server, Transparent, Client)",
     "en_q": "Which VTP mode allows a switch to create local VLANs and forward VTP updates without synchronizing its own VLAN database?",
     "id_q": "Mode VTP mana yang mengizinkan switch membuat VLAN lokal sendiri dan meneruskan update VTP tanpa ikut menyinkronkan database-nya?",
     "answer": "VTP Transparent. (Server = bos pembuat & pengirim update; Client = anak buah, dilarang buat/hapus VLAN, hanya menerima update).",
-    "trick": "Server = Si Bos | Transparent = Si Cuek / Kurir lewat doang | Client = Si Anak Buah Patuh (kalau buat VLAN error 'not allowed').",
-    "vocab": "synchronize (sing-kro-naiz) = menyinkronkan | forward = meneruskan"
+    "trick": "Server = Si Bos | Transparent = Si Cuek / Kurir lewat doang | Client = Si Anak Buah Patuh (buat VLAN langsung ditolak!).",
+    "vocab": [
+      ["synchronize", "sing-kro-naiz", "menyinkronkan"],
+      ["forward", "for-ward", "meneruskan"]
+    ]
   },
   {
     "lab": 9,
-    "topic": "Lab 9 — Syarat VTP & Verifikasi",
+    "topic": "Syarat Wajib VTP & Verifikasi",
     "en_q": "What are the three requirements for VTP switches to synchronize VLANs, and which command verifies VTP status?",
     "id_q": "Sebutkan 3 syarat wajib agar switch VTP bisa sinkronisasi VLAN, dan perintah apa untuk cek status VTP?",
     "answer": "1) Terhubung lewat Trunk Link, 2) Nama VTP Domain sama persis, 3) VTP Password sama persis. Verifikasi: show vtp status.",
-    "trick": "Ingat 3T-D-P: Trunk + Domain sama + Password sama! Cek pakai 'show vtp status'.",
-    "vocab": "requirement (ri-kwai-er-ment) = persyaratan | centralized = terpusat"
+    "trick": "Ingat T-D-P: Trunk + Domain sama + Password sama! Cek pakai 'show vtp status'.",
+    "vocab": [
+      ["requirement", "ri-kwai-er-ment", "persyaratan"],
+      ["centralized", "sen-tre-laizd", "terpusat"]
+    ]
   },
   {
     "lab": 10,
-    "topic": "Lab 10 — Inter-VLAN Routing (Router-on-a-Stick)",
+    "topic": "Inter-VLAN Routing (Router-on-a-Stick)",
     "en_q": "When configuring Router-on-a-Stick on sub-interface Fa0/0.10, which command must be entered BEFORE 'ip address'?",
     "id_q": "Saat konfigurasi Router-on-a-Stick di sub-interface Fa0/0.10, perintah apa yang WAJIB diketik sebelum 'ip address'?",
     "answer": "encapsulation dot1q 10 (dan pastikan port fisik Fa0/0 sudah dinyalakan dengan 'no shutdown'!).",
     "trick": "Urutan wajib di Router: (1) Fa0/0 → no shutdown, (2) Fa0/0.10 → encapsulation dot1q 10 → ip address 10.10.10.1 255.255.255.0.",
-    "vocab": "sub-interface = interface virtual pecahan | encapsulation = enkapsulasi"
+    "vocab": [
+      ["sub-interface", "sab-in-ter-feis", "interface virtual pecahan"],
+      ["encapsulation", "en-kap-su-lei-syen", "enkapsulasi / pembungkusan"]
+    ]
   },
   {
     "lab": 10,
-    "topic": "Lab 10 — Default Gateway & TTL Router",
+    "topic": "Default Gateway & TTL Router",
     "en_q": "Why must PC1 (VLAN 10) have a default gateway configured to ping PC2 (VLAN 20), and why does TTL drop from 128 to 127?",
     "id_q": "Mengapa PC1 (VLAN 10) wajib mengisi Default Gateway untuk ping PC2 (VLAN 20), dan kenapa TTL turun dari 128 jadi 127?",
-    "answer": "Karena beda VLAN = beda subnet/jaringan, sehingga paket wajib lewat Router (Default Gateway). Setiap melewati 1 Router, nilai TTL selalu dikurangi 1.",
+    "answer": "Karena beda VLAN = beda subnet/jaringan, sehingga paket wajib lewat Router (Default Gateway). Setiap melewati 1 Router, nilai TTL selalu berkurang 1.",
     "trick": "Beda ruangan (VLAN) = wajib lewat Resepsionis (Router/Gateway). Lewat 1 Router = nyawa TTL berkurang 1 (128 → 127)!",
-    "vocab": "default gateway = pintu keluar jaringan | drop = turun/berkurang"
+    "vocab": [
+      ["default gateway", "di-folt geit-wei", "pintu keluar ke jaringan lain"],
+      ["drop", "drop", "turun / berkurang"]
+    ]
   }
 ]
