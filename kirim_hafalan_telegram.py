@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
 Kirim Kartu Hafalan CCNA Bilingual (English + Indonesia + Trik Hafal + Vocab) ke Telegram.
+Jadwal otomatis (--scheduled):
+  - 5x sehari (WIB): 09:00, 12:00, 15:00, 18:00, 21:00
+  - Setiap hari mengulas 5 Lab berurutan (Hari 1: Lab 1-5, Hari 2: Lab 6-10, dst.)
 Penggunaan:
+  python3 kirim_hafalan_telegram.py --scheduled
+  python3 kirim_hafalan_telegram.py --lab 1
   python3 kirim_hafalan_telegram.py --random 5
-  python3 kirim_hafalan_telegram.py --file Hafalan_CCNA_Lab9_Lab10_VTP_InterVLAN.csv
   python3 kirim_hafalan_telegram.py --all
 """
 import argparse
-import glob
+import datetime
 import html
 import json
 import os
@@ -19,6 +23,10 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(BASE_DIR, ".telegram_config.json")
 MASTER_JSON_PATH = os.path.join(BASE_DIR, "Hafalan_CCNA_Master_Bilingual_Exam.json")
+
+# Tanggal patokan Hari ke-1 (Lab 1-5)
+START_DATE_WIB = datetime.date(2026, 12, 16)
+SCHEDULE_HOURS_WIB = [9, 12, 15, 18, 21]  # 5 slot per hari = 5 lab per hari
 
 
 def load_config():
@@ -86,8 +94,13 @@ def send_telegram_html(cfg, chat_id, text):
             sys.exit(1)
 
 
-def send_bilingual_cards(cfg, chat_id, cards, title, use_spoiler=True):
-    lines = [f"🎯 <b>{html.escape(title)}</b>\n<i>Tap bagian buram untuk buka jawaban &amp; trik hafal!</i>\n"]
+def send_bilingual_cards(cfg, chat_id, cards, title, subtitle="", use_spoiler=True):
+    header = f"🎯 <b>{html.escape(title)}</b>\n"
+    if subtitle:
+        header += f"🗓️ {html.escape(subtitle)}\n"
+    header += "<i>Tap bagian buram untuk buka jawaban &amp; trik hafal!</i>\n"
+
+    lines = [header]
     for idx, c in enumerate(cards, 1):
         topic = html.escape(c["topic"])
         en_q = html.escape(c["en_q"])
@@ -110,39 +123,38 @@ def send_bilingual_cards(cfg, chat_id, cards, title, use_spoiler=True):
         )
 
     send_telegram_html(cfg, chat_id, "\n".join(lines))
-    print(f"Berhasil mengirim {len(cards)} kartu hafalan bilingual ({title}) ke Telegram!")
+    print(f"Berhasil mengirim {len(cards)} kartu ({title}) ke Telegram!")
 
 
-def read_csv_cards(filepath):
-    cards = []
-    with open(filepath, "r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line or ";" not in line:
-                continue
-            q, a = line.split(";", 1)
-            cards.append((q.strip(), a.strip()))
-    return cards
+def pick_scheduled_lab(master_cards):
+    wib_tz = datetime.timezone(datetime.timedelta(hours=7))
+    now_wib = datetime.datetime.now(wib_tz)
+    all_labs = sorted({c["lab"] for c in master_cards})
+    labs_per_day = len(SCHEDULE_HOURS_WIB)  # 5 lab per hari
 
+    # Kelompokkan lab per 5 (Batch 0: Lab 1-5, Batch 1: Lab 6-10, dst.)
+    batches = [all_labs[i : i + labs_per_day] for i in range(0, len(all_labs), labs_per_day)]
+    day_offset = (now_wib.date() - START_DATE_WIB).days
+    batch_idx = day_offset % len(batches)
+    today_batch = batches[batch_idx]
 
-def send_csv_cards(cfg, chat_id, title, cards, use_spoiler=True):
-    lines = [f"📚 <b>{html.escape(title)}</b>\n"]
-    for idx, (q, a) in enumerate(cards, 1):
-        q_esc = html.escape(q)
-        a_esc = html.escape(a)
-        ans_fmt = f"<tg-spoiler>{a_esc}</tg-spoiler>" if use_spoiler else a_esc
-        lines.append(f"{idx}. <b>{q_esc}</b>\n👉 {ans_fmt}\n")
-    if use_spoiler:
-        lines.append("<i>💡 Tap bagian yang diburamkan untuk membuka jawaban!</i>")
-    send_telegram_html(cfg, chat_id, "\n".join(lines))
-    print(f"Berhasil mengirim {len(cards)} kartu CSV ({title}) ke Telegram!")
+    # Pilih slot jam terdekat dari [9, 12, 15, 18, 21] WIB
+    current_hour = now_wib.hour + now_wib.minute / 60.0
+    slot_idx = min(range(len(SCHEDULE_HOURS_WIB)), key=lambda i: abs(SCHEDULE_HOURS_WIB[i] - current_hour))
+    target_lab = today_batch[min(slot_idx, len(today_batch) - 1)]
+
+    slot_label = f"{SCHEDULE_HOURS_WIB[slot_idx]:02d}:00 WIB"
+    batch_label = f"Lab {today_batch[0]}–{today_batch[-1]}"
+    cards = [c for c in master_cards if c["lab"] == target_lab]
+    return target_lab, cards, f"Jadwal {slot_label} | Target Hari Ini: {batch_label}"
 
 
 def main():
     parser = argparse.ArgumentParser(description="Kirim hafalan CCNA ke Telegram")
-    parser.add_argument("--file", help="Nama file CSV tertentu di folder HAFALAN")
-    parser.add_argument("--random", type=int, help="Kirim N soal acak dari Master Bilingual Exam JSON")
-    parser.add_argument("--all", action="store_true", help="Kirim semua kartu dari Master Bilingual Exam JSON")
+    parser.add_argument("--scheduled", action="store_true", help="Kirim Lab sesuai jadwal hari & jam WIB (5 Lab/hari)")
+    parser.add_argument("--lab", type=int, help="Kirim kartu untuk nomor Lab tertentu (misal: --lab 5)")
+    parser.add_argument("--random", type=int, help="Kirim N soal acak")
+    parser.add_argument("--all", action="store_true", help="Kirim semua kartu")
     parser.add_argument("--no-spoiler", action="store_true", help="Tampilkan jawaban langsung tanpa spoiler")
     args = parser.parse_args()
 
@@ -150,20 +162,31 @@ def main():
     chat_id = detect_chat_id(cfg)
     use_spoiler = not args.no_spoiler
 
-    if args.file:
-        path = args.file if os.path.isabs(args.file) else os.path.join(BASE_DIR, args.file)
-        cards = read_csv_cards(path)
-        title = os.path.basename(path).replace(".csv", "").replace("_", " ")
-        send_csv_cards(cfg, chat_id, title, cards, use_spoiler=use_spoiler)
+    with open(MASTER_JSON_PATH, "r", encoding="utf-8") as f:
+        master_cards = json.load(f)
+
+    if args.scheduled:
+        lab_num, cards, subtitle = pick_scheduled_lab(master_cards)
+        send_bilingual_cards(
+            cfg,
+            chat_id,
+            cards,
+            f"Hafalan CCNA 200-301 — LAB {lab_num}",
+            subtitle=subtitle,
+            use_spoiler=use_spoiler,
+        )
+    elif args.lab is not None:
+        cards = [c for c in master_cards if c["lab"] == args.lab]
+        if not cards:
+            print(f"Tidak ada kartu untuk Lab {args.lab}.")
+            sys.exit(1)
+        send_bilingual_cards(cfg, chat_id, cards, f"Hafalan CCNA 200-301 — LAB {args.lab}", use_spoiler=use_spoiler)
+    elif args.all:
+        send_bilingual_cards(cfg, chat_id, master_cards, f"Bank Hafalan CCNA 200-301 ({len(master_cards)} Kartu)", use_spoiler=use_spoiler)
     else:
-        with open(MASTER_JSON_PATH, "r", encoding="utf-8") as f:
-            master_cards = json.load(f)
-        if args.all:
-            send_bilingual_cards(cfg, chat_id, master_cards, f"Bank Hafalan CCNA 200-301 ({len(master_cards)} Kartu)", use_spoiler=use_spoiler)
-        else:
-            n = args.random or 5
-            chosen = random.sample(master_cards, min(n, len(master_cards)))
-            send_bilingual_cards(cfg, chat_id, chosen, f"Hafalan Harian CCNA 200-301 ({len(chosen)} Soal Bilingual)", use_spoiler=use_spoiler)
+        n = args.random or 5
+        chosen = random.sample(master_cards, min(n, len(master_cards)))
+        send_bilingual_cards(cfg, chat_id, chosen, f"Hafalan Harian CCNA 200-301 ({len(chosen)} Soal Bilingual)", use_spoiler=use_spoiler)
 
 
 if __name__ == "__main__":
