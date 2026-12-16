@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Kirim Kartu Hafalan CCNA (*.csv) ke Telegram dengan format interaktif (jawaban pakai spoiler!).
+Kirim Kartu Hafalan CCNA Bilingual (English + Indonesia + Trik Hafal + Vocab) ke Telegram.
 Penggunaan:
-  python3 kirim_hafalan_telegram.py --file Hafalan_CCNA_Lab9_Lab10_VTP_InterVLAN.csv
   python3 kirim_hafalan_telegram.py --random 5
+  python3 kirim_hafalan_telegram.py --file Hafalan_CCNA_Lab9_Lab10_VTP_InterVLAN.csv
   python3 kirim_hafalan_telegram.py --all
 """
 import argparse
@@ -18,6 +18,7 @@ import urllib.request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(BASE_DIR, ".telegram_config.json")
+MASTER_JSON_PATH = os.path.join(BASE_DIR, "Hafalan_CCNA_Master_Bilingual_Exam.json")
 
 
 def load_config():
@@ -51,46 +52,20 @@ def detect_chat_id(cfg):
     res = tg_request(cfg["bot_token"], "getUpdates")
     updates = res.get("result", [])
     if not updates:
-        print("Belum ada chat masuk ke bot. Silakan buka t.me/hafalan_ccna_angkasa_bot lalu tekan START (atau kirim pesan di grup).")
+        print("Belum ada chat masuk ke bot. Silakan buka t.me/hafalan_ccna_angkasa_bot lalu tekan START.")
         sys.exit(1)
-    # Ambil chat_id terbaru
     for upd in reversed(updates):
         msg = upd.get("message") or upd.get("channel_post") or {}
         chat = msg.get("chat")
         if chat and "id" in chat:
             cfg["chat_id"] = str(chat["id"])
             save_config(cfg)
-            print(f"Chat ID terdeteksi otomatis & disimpan: {cfg['chat_id']} ({chat.get('title') or chat.get('username') or chat.get('first_name')})")
             return cfg["chat_id"]
     print("Tidak menemukan chat_id dari getUpdates.")
     sys.exit(1)
 
 
-def read_csv_cards(filepath):
-    cards = []
-    with open(filepath, "r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line or ";" not in line:
-                continue
-            q, a = line.split(";", 1)
-            cards.append((q.strip(), a.strip(), os.path.basename(filepath)))
-    return cards
-
-
-def send_cards(cfg, chat_id, title, cards, use_spoiler=True):
-    lines = [f"📚 <b>{html.escape(title)}</b>\n"]
-    for idx, (q, a, _) in enumerate(cards, 1):
-        q_esc = html.escape(q)
-        a_esc = html.escape(a)
-        ans_fmt = f"<tg-spoiler>{a_esc}</tg-spoiler>" if use_spoiler else a_esc
-        lines.append(f"{idx}. <b>{q_esc}</b>\n👉 {ans_fmt}\n")
-
-    if use_spoiler:
-        lines.append("<i>💡 Tap bagian yang diburamkan untuk membuka jawaban!</i>")
-
-    text = "\n".join(lines)
-    # Telegram max message length is 4096 chars
+def send_telegram_html(cfg, chat_id, text):
     chunks = []
     while len(text) > 3900:
         split_at = text.rfind("\n\n", 0, 3900)
@@ -109,14 +84,65 @@ def send_cards(cfg, chat_id, title, cards, use_spoiler=True):
         if not res.get("ok"):
             print("Gagal kirim:", res)
             sys.exit(1)
-    print(f"Berhasil mengirim {len(cards)} kartu hafalan ({title}) ke Telegram!")
+
+
+def send_bilingual_cards(cfg, chat_id, cards, title, use_spoiler=True):
+    lines = [f"🎯 <b>{html.escape(title)}</b>\n<i>Tap bagian buram untuk buka jawaban &amp; trik hafal!</i>\n"]
+    for idx, c in enumerate(cards, 1):
+        topic = html.escape(c["topic"])
+        en_q = html.escape(c["en_q"])
+        id_q = html.escape(c["id_q"])
+        ans = html.escape(c["answer"])
+        trick = html.escape(c["trick"])
+        vocab = html.escape(c["vocab"])
+
+        ans_block = f"<tg-spoiler>{ans}</tg-spoiler>" if use_spoiler else ans
+        trick_block = f"<tg-spoiler>{trick}</tg-spoiler>" if use_spoiler else trick
+
+        lines.append(
+            f"━━━━━━━━━━━━━━━\n"
+            f"<b>#{idx} 🏷️ {topic}</b>\n"
+            f"🇬🇧 <b>{en_q}</b>\n"
+            f"🇮🇩 <i>{id_q}</i>\n\n"
+            f"🔑 <b>Jawaban:</b> {ans_block}\n"
+            f"💡 <b>Trik Hafal:</b> {trick_block}\n"
+            f"📖 <b>Vocab:</b> <code>{vocab}</code>\n"
+        )
+
+    send_telegram_html(cfg, chat_id, "\n".join(lines))
+    print(f"Berhasil mengirim {len(cards)} kartu hafalan bilingual ({title}) ke Telegram!")
+
+
+def read_csv_cards(filepath):
+    cards = []
+    with open(filepath, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or ";" not in line:
+                continue
+            q, a = line.split(";", 1)
+            cards.append((q.strip(), a.strip()))
+    return cards
+
+
+def send_csv_cards(cfg, chat_id, title, cards, use_spoiler=True):
+    lines = [f"📚 <b>{html.escape(title)}</b>\n"]
+    for idx, (q, a) in enumerate(cards, 1):
+        q_esc = html.escape(q)
+        a_esc = html.escape(a)
+        ans_fmt = f"<tg-spoiler>{a_esc}</tg-spoiler>" if use_spoiler else a_esc
+        lines.append(f"{idx}. <b>{q_esc}</b>\n👉 {ans_fmt}\n")
+    if use_spoiler:
+        lines.append("<i>💡 Tap bagian yang diburamkan untuk membuka jawaban!</i>")
+    send_telegram_html(cfg, chat_id, "\n".join(lines))
+    print(f"Berhasil mengirim {len(cards)} kartu CSV ({title}) ke Telegram!")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Kirim hafalan CCNA CSV ke Telegram")
+    parser = argparse.ArgumentParser(description="Kirim hafalan CCNA ke Telegram")
     parser.add_argument("--file", help="Nama file CSV tertentu di folder HAFALAN")
-    parser.add_argument("--random", type=int, help="Kirim N soal acak dari semua file CSV")
-    parser.add_argument("--all", action="store_true", help="Kirim semua file CSV")
+    parser.add_argument("--random", type=int, help="Kirim N soal acak dari Master Bilingual Exam JSON")
+    parser.add_argument("--all", action="store_true", help="Kirim semua kartu dari Master Bilingual Exam JSON")
     parser.add_argument("--no-spoiler", action="store_true", help="Tampilkan jawaban langsung tanpa spoiler")
     args = parser.parse_args()
 
@@ -128,19 +154,16 @@ def main():
         path = args.file if os.path.isabs(args.file) else os.path.join(BASE_DIR, args.file)
         cards = read_csv_cards(path)
         title = os.path.basename(path).replace(".csv", "").replace("_", " ")
-        send_cards(cfg, chat_id, title, cards, use_spoiler=use_spoiler)
-    elif args.all:
-        for path in sorted(glob.glob(os.path.join(BASE_DIR, "Hafalan_CCNA_*.csv"))):
-            cards = read_csv_cards(path)
-            title = os.path.basename(path).replace(".csv", "").replace("_", " ")
-            send_cards(cfg, chat_id, title, cards, use_spoiler=use_spoiler)
+        send_csv_cards(cfg, chat_id, title, cards, use_spoiler=use_spoiler)
     else:
-        n = args.random or 5
-        all_cards = []
-        for path in sorted(glob.glob(os.path.join(BASE_DIR, "Hafalan_CCNA_*.csv"))):
-            all_cards.extend(read_csv_cards(path))
-        chosen = random.sample(all_cards, min(n, len(all_cards)))
-        send_cards(cfg, chat_id, f"Hafalan Harian CCNA ({len(chosen)} Soal Acak)", chosen, use_spoiler=use_spoiler)
+        with open(MASTER_JSON_PATH, "r", encoding="utf-8") as f:
+            master_cards = json.load(f)
+        if args.all:
+            send_bilingual_cards(cfg, chat_id, master_cards, f"Bank Hafalan CCNA 200-301 ({len(master_cards)} Kartu)", use_spoiler=use_spoiler)
+        else:
+            n = args.random or 5
+            chosen = random.sample(master_cards, min(n, len(master_cards)))
+            send_bilingual_cards(cfg, chat_id, chosen, f"Hafalan Harian CCNA 200-301 ({len(chosen)} Soal Bilingual)", use_spoiler=use_spoiler)
 
 
 if __name__ == "__main__":
