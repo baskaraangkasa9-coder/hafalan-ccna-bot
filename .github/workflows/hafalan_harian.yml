@@ -1,0 +1,26 @@
+name: Kirim Hafalan CCNA Harian ke Telegram
+
+on:
+  schedule:
+    # 07:00 WIB (00:00 UTC) dan 20:00 WIB (13:00 UTC) setiap hari
+    - cron: "0 0 * * *"
+    - cron: "0 13 * * *"
+  workflow_dispatch: # Tombol manual di GitHub untuk tes kapan saja
+
+jobs:
+  send-flashcards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Kirim 5 Soal Hafalan Acak ke Telegram
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 kirim_hafalan_telegram.py --random 5

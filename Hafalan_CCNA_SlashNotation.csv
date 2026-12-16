@@ -1,0 +1,5 @@
+Apa sebutan singkat untuk penulisan Subnet Mask menggunakan garis miring (misal: /24)?;Slash Notation (atau CIDR Notation).
+Mengapa Subnet Mask bisa dipersingkat penulisannya dengan gaya Slash Notation?;Karena angka '1' pada biner Subnet Mask selalu berjejer tanpa putus dari kiri ke kanan, sehingga kita cukup menghitung jumlah total angka '1' tersebut.
+Berapa nilai Slash Notation untuk Subnet Mask 255.255.255.0?;/24 (Karena 8 + 8 + 8 = 24 angka biner '1').
+Berapa nilai Slash Notation untuk Subnet Mask 255.0.0.0?;/8 (Karena hanya ada 8 angka biner '1' di blok pertama).
+Bagaimana cara menuliskan Network Address (Network ID) secara lengkap untuk IP 192.168.10.15 dengan Subnet Mask 255.255.255.0?;192.168.10.0/24

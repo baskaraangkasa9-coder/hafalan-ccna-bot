@@ -1,0 +1,12 @@
+Apa fungsi utama VLAN (Virtual LAN) pada Switch Layer 2?;Membagi satu switch fisik secara logis menjadi beberapa jaringan (Broadcast Domain) terpisah untuk meningkatkan keamanan dan mengurangi trafik broadcast.
+Berapa nomor Default VLAN pada Cisco Switch dan apakah bisa dihapus?;VLAN 1 (default). Semua port switch awalnya berada di VLAN 1 dan VLAN 1 tidak bisa dihapus atau diganti namanya.
+Apa perbedaan utama antara Access Port dan Trunk Port?;Access Port hanya membawa 1 VLAN (biasanya ke PC/end device, untagged), sedangkan Trunk Port membawa banyak VLAN sekaligus (antar-switch/router, tagged 802.1Q).
+Perintah Cisco IOS apa yang digunakan untuk memverifikasi daftar VLAN dan penempatan Access Port secara ringkas?;show vlan brief (atau do show vlan brief dari mode global config).
+Mengapa port Trunk (misal Fa0/1) hilang dari output show vlan brief?;Karena show vlan brief hanya menampilkan Access Port. Port Trunk harus diverifikasi menggunakan show interfaces trunk.
+Protokol standar internasional apa yang digunakan untuk VLAN Tagging pada Trunk Link dan berapa ukuran tag-nya?;IEEE 802.1Q (dot1q), yang menyisipkan 4-byte VLAN tag (berisi 12-bit VLAN ID) ke dalam header Ethernet frame.
+Apa itu Native VLAN pada trunk 802.1Q dan berapa nomor default-nya?;VLAN khusus yang frame-nya dikirimkan TANPA tag (untagged) melewati trunk 802.1Q. Default-nya adalah VLAN 1 dan wajib sama di kedua sisi switch.
+Apa penyebab munculnya pesan error %CDP-4-NATIVE_VLAN_MISMATCH pada Cisco Switch?;Karena Native VLAN (atau VLAN pada link antar-switch) di kedua ujung kabel tidak sama (mismatch), misalnya Fa0/1 di SW1 pada VLAN 10 sedangkan di SW2 pada VLAN 1.
+Protokol milik Cisco (proprietary) apa yang digunakan untuk menegosiasikan trunk link secara otomatis?;DTP (Dynamic Trunking Protocol).
+Apa yang terjadi jika dua port switch Cisco yang saling terhubung keduanya dikonfigurasi sebagai switchport mode dynamic auto?;Trunk TIDAK akan terbentuk karena kedua sisi pasif menunggu; keduanya tetap menjadi Access Port.
+Dua perintah Cisco IOS mana yang digunakan untuk memverifikasi status Trunk dan mode port secara detail?;show interfaces trunk dan show interfaces <port> switchport.
+Perintah Cisco IOS apa yang mencegah CLI macet (Translating ... domain server 255.255.255.255) saat terjadi salah ketik?;no ip domain-lookup (diketik di Global Configuration Mode).

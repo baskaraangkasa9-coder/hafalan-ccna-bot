@@ -1,0 +1,19 @@
+Apa kepanjangan dari OSI?;Open Systems Interconnection
+Siapa organisasi yang menciptakan standar OSI Model?;ISO (International Organization for Standardization)
+Ada berapa jumlah lapisan (layer) dalam OSI Model?;7 Layer
+Sebutkan nama-nama ke-7 Layer OSI secara berurutan dari bawah (1 ke 7)!;Physical, Data-Link, Network, Transport, Session, Presentation, Application (Singkatan: Please Do Not Throw Sausage Pizza Away)
+Layer 7 pada OSI Model adalah?;Application Layer
+Layer 4 pada OSI Model adalah?;Transport Layer
+Layer 3 pada OSI Model adalah?;Network Layer
+Layer 2 pada OSI Model adalah?;Data-Link Layer
+Layer 1 pada OSI Model adalah?;Physical Layer
+Proses pembungkusan data dari Layer atas turun ke Layer bawah (sisi pengirim) disebut?;Encapsulation (Enkapsulasi)
+Proses pembukaan bungkus data dari Layer bawah naik ke Layer atas (sisi penerima) disebut?;De-encapsulation (De-enkapsulasi)
+Protokol TCP dan UDP serta Nomor Port bekerja pada OSI Layer ke berapa?;Layer 4 (Transport)
+Perangkat Router beroperasi pada OSI Layer ke berapa?;Layer 3 (Network)
+Alamat IP (IP Address) beroperasi pada OSI Layer ke berapa?;Layer 3 (Network)
+Perangkat Switch beroperasi pada OSI Layer ke berapa?;Layer 2 (Data-Link)
+Alamat fisik perangkat (MAC Address) beroperasi pada OSI Layer ke berapa?;Layer 2 (Data-Link)
+Perangkat Hub dan Kabel Jaringan beroperasi pada OSI Layer ke berapa?;Layer 1 (Physical)
+Mengapa OSI Model membuat proses troubleshooting jaringan menjadi lebih mudah?;Karena masalah dapat dilacak dan dicek secara sistematis lapis demi lapis (misal: cek fisik kabel di L1 dulu, lalu switch di L2, lalu konfigurasi IP di L3).
+Apa manfaat dari "Multi-vendor Interoperability" berkat adanya OSI Model?;Perangkat dan software dari merek yang berbeda (contoh: Router Cisco, Switch Mikrotik, Laptop Apple, Komputer Windows) bisa saling terhubung dan berkomunikasi.

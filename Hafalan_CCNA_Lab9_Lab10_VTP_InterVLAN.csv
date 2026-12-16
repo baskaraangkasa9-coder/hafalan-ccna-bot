@@ -1,0 +1,9 @@
+Apa fungsi utama VTP (VLAN Trunking Protocol)?;Mengelola VLAN secara terpusat: membuat/mengubah/menghapus VLAN di satu switch (Server), lalu otomatis disinkronkan ke switch lain (Client) lewat trunk.
+Sebutkan 3 mode VTP dan perannya secara singkat!;Server (buat/hapus VLAN & kirim update), Transparent (buat VLAN lokal saja & hanya meneruskan update tanpa ikut sinkron), Client (tidak bisa buat/hapus VLAN, hanya menerima update).
+Apa 3 syarat wajib agar VTP dapat menyinkronkan VLAN antar-switch?;1) Terhubung lewat Trunk Link, 2) Nama VTP Domain sama persis, 3) VTP Password sama persis.
+Perintah Cisco IOS apa yang digunakan untuk mengecek mode VTP, nama domain, dan nomor revisi?;show vtp status
+Apa itu Inter-VLAN Routing (Router-on-a-Stick / ROAS)?;Teknik menghubungkan perangkat di VLAN berbeda agar bisa saling berkomunikasi menggunakan 1 kabel Trunk ke Router dan beberapa sub-interface virtual (misal Fa0/0.10 dan Fa0/0.20).
+Mengapa pada port fisik Router (misal Fa0/0) wajib diketik perintah 'no shutdown'?;Karena secara default semua port pada Router Cisco dalam keadaan mati (administratively down).
+Pada konfigurasi Router-on-a-Stick di sub-interface Fa0/0.10, perintah apa yang WAJIB diketik sebelum 'ip address'?;encapsulation dot1q 10 (agar router tahu sub-interface tersebut melayani tag IEEE 802.1Q untuk VLAN 10).
+Mengapa PC1 (VLAN 10) wajib mengisi Default Gateway (10.10.10.1) agar bisa ping ke PC2 (VLAN 20)?;Karena PC1 dan PC2 berada di jaringan/subnet yang berbeda, sehingga paket harus dikirim ke Router (Default Gateway) terlebih dahulu untuk di-routing.
+Mengapa saat PC1 ping ke PC2 melewati 1 Router nilai TTL berubah dari 128 menjadi 127?;Karena setiap kali paket melewati sebuah Router (Layer 3), nilai TTL (Time to Live) selalu dikurangi 1.

@@ -1,0 +1,15 @@
+Dua protokol utama yang beroperasi pada OSI Layer 4 (Transport Layer) adalah?;TCP dan UDP
+Apa perbedaan utama antara TCP dan UDP?;TCP bersifat andal (reliable) dan bergaransi, sedangkan UDP bersifat cepat namun tidak bergaransi (best effort).
+Aplikasi video call atau game online umumnya menggunakan protokol apa?;UDP (User Datagram Protocol)
+Sebutkan 3 tahapan (Three-way Handshake) saat TCP membuat koneksi awal!;1. SYN, 2. SYN-ACK, 3. ACK
+Port berapa yang digunakan oleh protokol HTTP?;Port 80 (TCP)
+Port berapa yang digunakan oleh protokol HTTPS?;Port 443 (TCP)
+Port berapa yang digunakan oleh protokol SSH?;Port 22 (TCP)
+Port berapa yang digunakan oleh protokol Telnet?;Port 23 (TCP)
+Port berapa yang digunakan oleh protokol FTP?;Port 21 (TCP)
+Port berapa yang digunakan oleh protokol DNS?;Port 53 (TCP & UDP)
+Port berapa yang digunakan oleh protokol TFTP?;Port 69 (UDP)
+Port berapa yang digunakan oleh protokol SNMP?;Port 161 (UDP)
+Berapa ukuran standar dari sebuah TCP Header?;20 Bytes
+Berapa ukuran standar dari sebuah UDP Header?;8 Bytes (Sangat ringan dibanding TCP)
+Apa itu proses 'Flow Control' pada Layer 4?;Proses mengatur kecepatan aliran data dari pengirim agar komputer penerima tidak kewalahan (overload).

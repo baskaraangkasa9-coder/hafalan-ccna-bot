@@ -1,0 +1,20 @@
+Prompt Router> menandakan mode apa?;User Exec Mode (Tamu, akses sangat terbatas)
+Prompt Router# menandakan mode apa?;Privileged Exec Mode / Enable Mode (Admin Pemantau)
+Perintah untuk pindah dari User Exec ke Privileged Exec?;enable (atau en)
+Perintah untuk keluar dari Privileged Exec kembali ke User Exec?;disable
+Perintah untuk merestart/reboot router Cisco?;reload
+Jawaban apa yang mutlak harus diberikan saat muncul 'initial configuration dialog?';no (karena kita akan melakukan konfigurasi secara manual)
+Apa kegunaan mengetikkan tanda tanya (?) pada Cisco CLI?;Context Sensitive Help (Untuk memunculkan bantuan daftar perintah yang tersedia)
+Apa bedanya mengetik 'sh?' (tanpa spasi) dan 'sh ?' (pakai spasi)?;sh? mencari perintah dasar yang berawalan sh. Sedangkan 'sh ?' mencari parameter/kata lanjutan dari perintah show.
+Apa fungsi tombol Tab pada keyboard saat mengetik perintah Cisco?;Autocomplete (Penyelesaian otomatis perintah jika ejaannya sudah unik)
+Apa kepanjangan dari CLI?;Command Line Interface
+Perintah untuk masuk ke Global Configuration Mode dari Privileged Exec?;configure terminal (atau conf t)
+Prompt Router(config)# menandakan mode apa?;Global Configuration Mode (Admin Pengatur keseluruhan router)
+Prompt Router(config-if)# menandakan mode apa?;Interface Configuration Mode (Admin Port/Colokan tertentu saja)
+Perintah sakti apa yang memaksa eksekusi perintah level 2 (show) dari dalam mode konfigurasi (level 3)?;do (contoh: do show run)
+Apa perbedaan perintah 'exit' dan 'end'?;exit mundur 1 level saja. end (atau Ctrl-C) langsung melompat kembali ke Privileged Exec Mode (#)
+Apa itu Running-Config?;Konfigurasi yang sedang aktif saat ini. Disimpan di memori RAM sementara (hilang jika mati listrik).
+Apa itu Startup-Config?;Konfigurasi permanen yang dibaca saat booting. Disimpan di NVRAM.
+Apa perintah mutlak untuk men-Save konfigurasi Cisco?;copy running-config startup-config (bisa disingkat: copy run start)
+Apa fungsi tanda pipa (|) seperti pada perintah 'show run | include interface'?;Menyaring (mem-filter) baris teks keluaran agar lebih mudah dibaca.
+Apakah Cisco IOS CLI sensitif terhadap huruf besar/kecil (case sensitive)?;Secara umum TIDAK sensitif. KECUALI untuk teks pencarian setelah tanda pipa (|).

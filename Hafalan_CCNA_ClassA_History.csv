@@ -1,0 +1,7 @@
+Apa kepanjangan dari IANA dan apa tugas utamanya?;Internet Assigned Numbers Authority. Tugasnya mengatur/mengkoordinasikan pembagian IP Address di seluruh dunia secara global.
+Mengapa IPv6 diciptakan?;Karena jumlah alamat IP pada IPv4 sudah terlanjur habis dan tidak cukup untuk menampung seluruh perangkat di dunia.
+Apa solusi sementara (workaround) yang saat ini menyelamatkan dunia dari kehabisan IPv4?;Menggunakan Private IP Address yang digabungkan dengan teknologi NAT (Network Address Translation).
+Pada pembagian kelas IP Address, IP Kelas A ditujukan untuk jaringan berukuran apa?;Untuk jaringan berukuran raksasa (bisa menampung hingga 16 juta komputer per jaringan).
+Berapa nilai Subnet Mask default (bawaan) untuk IP Address Kelas A?;/8 (atau 255.0.0.0).
+Angka berapa saja di blok pertama yang merupakan rentang IP Address Kelas A yang valid?;Dari angka 1 hingga 126.
+Mengapa IP Address berawalan 127 (misal 127.0.0.1) dilarang digunakan oleh umum?;Karena angka 127 dicadangkan secara global sebagai 'Loopback Address' (digunakan komputer untuk menge-ping dirinya sendiri).

@@ -1,0 +1,6 @@
+Sebutkan 3 jenis tipe lalu lintas (traffic) IP utama di dalam jaringan!;Unicast, Broadcast, dan Multicast.
+Apa yang dimaksud dengan lalu lintas Unicast?;Pengiriman data dari satu pengirim secara eksklusif ke SATU komputer tujuan spesifik (1-to-1).
+Apa yang dimaksud dengan lalu lintas Broadcast?;Pengiriman data dari satu pengirim ke SEMUA komputer yang ada di dalam satu jaringan/subnet yang sama (1-to-All).
+Apa yang dimaksud dengan lalu lintas Multicast?;Pengiriman data dari satu pengirim hanya ke BEBERAPA komputer tujuan yang memang tertarik/bergabung di grup tersebut (1-to-Many).
+Perangkat jaringan apa yang secara default akan memblokir (menghentikan) lalu lintas Broadcast agar tidak membanjiri jaringan kota lain?;Router
+Mengapa Multicast jauh lebih efisien daripada Unicast jika kita ingin menyiarkan (streaming) video ke 100 orang sekaligus?;Karena dengan Multicast, server cukup mengirim 1 aliran video saja, dan Router/Switch di tengah jalan yang akan menggandakannya. Jika menggunakan Unicast, server harus membuang bandwidth karena harus mengirim 100 aliran video yang sama satu per satu.

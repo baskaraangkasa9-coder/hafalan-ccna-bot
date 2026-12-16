@@ -1,0 +1,8 @@
+Protokol apa yang paling utama dan berkuasa di OSI Layer 3?;IP (Internet Protocol)
+Apa tugas utama dari Layer 3 (Network Layer)?;Melakukan routing (mencari rute terbaik) untuk mengirimkan paket (packet) ke tujuannya.
+Perangkat keras apa yang beroperasi murni di Layer 3?;Router
+Apakah protokol IP pada Layer 3 bersifat menjamin pengiriman data (reliable)?;Tidak, IP bersifat connectionless dan best-effort (Tidak mengirimkan tanda terima / acknowledgement). Urusan garansi adalah tugas TCP di Layer 4.
+Selain protokol IP, sebutkan protokol lain yang beroperasi di Layer 3!;ICMP (protokol yang digunakan saat kita melakukan 'ping') dan IPSec.
+Mengapa kita butuh IP Address (L3) padahal sudah punya MAC Address (L2)?;Karena MAC Address sifatnya datar (flat) dan tidak bisa dikelompokkan. Sedangkan IP Address bersifat logis (hierarkis) sehingga jaringan besar bisa dipecah menjadi subnet kecil agar lebih cepat dan aman.
+Apa saja 2 informasi paling penting yang menempel di dalam sebuah IP Header?;Source IP Address (IP Pengirim) dan Destination IP Address (IP Penerima).
+Apa fungsi dari field TTL (Time to Live) di dalam IP Header?;Untuk membatasi "umur" paket agar tidak berputar-putar (looping) selamanya di dalam jaringan internet jika ia tersesat.

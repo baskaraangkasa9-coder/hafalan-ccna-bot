@@ -1,0 +1,8 @@
+Apa fungsi utama dari Subnet Mask?;Untuk menentukan batas pemisah antara bagian Jaringan (Network portion) dan bagian Komputer (Host portion) pada sebuah IP Address.
+Dalam biner Subnet Mask, angka '1' mewakili bagian apa?;Bagian Jaringan (Network portion / Nama Jalan)
+Dalam biner Subnet Mask, angka '0' mewakili bagian apa?;Bagian Komputer (Host portion / Nomor Rumah)
+Bolehkah sebuah Subnet Mask memiliki susunan biner yang selang-seling antara 1 dan 0 (misal: 11101011)?;Tidak boleh. Angka 1 harus selalu berjejer tanpa putus (contiguous) dari kiri ke kanan.
+Apa yang terjadi jika semua angka biner di bagian Host (Host portion) bernilai 0 semua?;Itu akan menjadi Network Address (Network ID/Nama Jalan), dan TIDAK BOLEH dipasang ke komputer/host.
+Apa yang terjadi jika semua angka biner di bagian Host (Host portion) bernilai 1 semua?;Itu akan menjadi Broadcast Address (Alamat Siaran), dan TIDAK BOLEH dipasang ke komputer/host.
+Jika sebuah komputer ingin mengirim data ke komputer lain yang berada di subnet (jalan) yang SAMA, ia akan mengirimnya lewat apa?;Lewat Switch (secara langsung).
+Jika sebuah komputer ingin mengirim data ke komputer lain yang berada di subnet (jalan) yang BERBEDA, ia harus mengirimnya lewat apa?;Harus melewati Router.

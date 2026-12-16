@@ -1,0 +1,6 @@
+Apa fungsi utama dari rentang IP Address Kelas D?;Dikhususkan untuk alamat IP Multicast (Alamat Grup). TIDAK BOLEH dipasang di komputer/host.
+Berapa rentang angka oktet pertama untuk IP Address Kelas D (Multicast)?;Dari angka 224 hingga 239.
+Apa fungsi dari rentang IP Address Kelas E?;Dicadangkan untuk eksperimen (Experimental) dan penggunaan masa depan. Kenyataannya, blok ini dibiarkan mubazir dan tidak pernah dipakai.
+Berapa rentang angka oktet pertama untuk IP Address Kelas E (Experimental)?;Dari angka 240 hingga 255.
+Sebutkan rentang oktet pertama untuk IP Kelas A, B, dan C secara berurutan beserta Subnet Mask bawaannya!;A (1-126, /8), B (128-191, /16), C (192-223, /24).
+Angka berapa yang mewakili alamat Broadcast global (teriakan ke seluruh penghuni jaringan) pada IPv4?;255.255.255.255

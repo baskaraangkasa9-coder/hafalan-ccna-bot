@@ -1,0 +1,9 @@
+Secara default, VLAN berapa saja yang diizinkan melewati port Trunk pada Cisco Switch?;VLAN 1 sampai 1005 (semua normal-range VLAN).
+Perintah apa yang digunakan untuk membatasi agar Trunk hanya mengizinkan VLAN 10 dan 20 saja?;switchport trunk allowed vlan 10,20 (pada mode interface config).
+Jika Trunk sudah mengizinkan VLAN 10 dan 20, perintah apa yang aman untuk MENAMBAHKAN VLAN 30 tanpa memutus VLAN 10 dan 20?;switchport trunk allowed vlan add 30 (WAJIB pakai kata kunci 'add' agar tidak menimpa/overwrite daftar lama!).
+Apa bahayanya mengetik 'switchport trunk allowed vlan 30' tanpa kata 'add' pada trunk produksi?;Daftar VLAN lama (misal 10 dan 20) akan TERTIMPA (overwritten) sehingga trafik VLAN lama langsung putus (outage).
+Perintah apa yang digunakan untuk menghapus satu VLAN (misal VLAN 20) dari daftar Allowed VLAN pada trunk?;switchport trunk allowed vlan remove 20
+Apa perbedaan antara dynamic desirable dan dynamic auto pada DTP?;dynamic desirable AKTIF mengajak switch lawan menjadi Trunk, sedangkan dynamic auto PASIF menunggu diajak menjadi Trunk.
+Apa Rumus Sakti 2 Syarat agar link antar-switch berhasil menjadi Trunk melalui DTP?;1) Tidak ada sisi yang diset 'access' (menolak trunk), DAN 2) Minimal ada satu sisi yang diset 'trunk' atau 'dynamic desirable' (aktif mengajak).
+Pada output 'show interface switchport', apa perbedaan Administrative Mode dan Operational Mode?;Administrative Mode adalah pengaturan/sifat yang dikonfigurasi oleh admin, sedangkan Operational Mode adalah status nyata yang sedang berjalan saat ini.
+Perintah tambahan apa pada port Trunk untuk MEMATIKAN pengiriman paket negosiasi DTP demi keamanan?;switchport nonegotiate (dikombinasikan dengan switchport mode trunk).

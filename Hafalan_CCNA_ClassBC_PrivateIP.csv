@@ -1,0 +1,9 @@
+Berapa rentang angka oktet pertama untuk IP Address Kelas B?;Dari angka 128 hingga 191
+Berapa nilai Subnet Mask default (bawaan) untuk IP Address Kelas B?;/16 (atau 255.255.0.0)
+Berapa rentang angka oktet pertama untuk IP Address Kelas C?;Dari angka 192 hingga 223
+Berapa nilai Subnet Mask default (bawaan) untuk IP Address Kelas C?;/24 (atau 255.255.255.0)
+Berapa batas maksimal jumlah komputer (host) di dalam satu jaringan Kelas C bawaan?;254 komputer (hosts)
+Apa ciri khas dan kelemahan utama dari Private IP Address?;Ia sangat valid digunakan di dalam jaringan lokal (kantor/rumah), tetapi TIDAK BISA menyeberang/meroute ke internet publik (Not routable on the public internet).
+Sebutkan rentang Private IP Address untuk Kelas A!;10.0.0.0 hingga 10.255.255.255
+Sebutkan rentang Private IP Address untuk Kelas B!;172.16.0.0 hingga 172.31.255.255
+Sebutkan rentang Private IP Address untuk Kelas C!;192.168.0.0 hingga 192.168.255.255
