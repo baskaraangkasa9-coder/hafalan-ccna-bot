@@ -311,5 +311,29 @@
       ["enable", "e-nei-bel", "mengaktifkan"],
       ["gateway", "geit-wei", "pintu gerbang keluar jaringan"]
     ]
+  },
+  {
+    "lab": 13,
+    "topic": "DHCP Server di Multilayer Switch (MLS)",
+    "en_q": "How does a Multilayer Switch (MLS) acting as a DHCP server know which DHCP pool to assign to a client PC in VLAN 20?",
+    "id_q": "Bagaimana Multilayer Switch (MLS) yang bertindak sebagai DHCP Server tahu pool mana yang harus diberikan ke PC di VLAN 20?",
+    "answer": "By matching the subnet of the SVI (interface vlan 20) where the DHCP request arrived. Konfigurasinya sama persis dengan Router (excluded-address + P-N-D-D).",
+    "trick": "Permintaan masuk lewat pintu SVI 'interface vlan 20' (20.20.20.1) → MLS langsung otomatis mencocokkan dengan pool network 20.20.20.0/24 (SISWA)!",
+    "vocab": [
+      ["acting as", "ek-ting ez", "bertindak sebagai"],
+      ["arrived", "e-raivd", "datang / masuk"]
+    ]
+  },
+  {
+    "lab": 13,
+    "topic": "Verifikasi & Anti-Conflict DHCP di MLS",
+    "en_q": "Which command displays the list of IP addresses currently leased to DHCP clients on a Cisco MLS or router?",
+    "id_q": "Perintah apa yang menampilkan daftar alamat IP yang sedang dipinjam oleh klien DHCP pada MLS atau router Cisco?",
+    "answer": "show ip dhcp binding (atau 'do show ip dhcp binding' dari mode config). Gunakan 'ip dhcp excluded-address <IP>' untuk mencegah IP conflict dengan gateway.",
+    "trick": "Binding = catatan buku tamu hotel (siapa pinjam IP berapa & MAC address-nya). Excluded = kunci kamar bos (.1) biar tidak muncul PING_CONFLICT!",
+    "vocab": [
+      ["leased", "list", "disewakan / dipinjamkan"],
+      ["currently", "ka-rent-li", "saat ini"]
+    ]
   }
 ]
