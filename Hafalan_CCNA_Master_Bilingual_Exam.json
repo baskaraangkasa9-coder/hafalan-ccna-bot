@@ -359,5 +359,29 @@
       ["require", "ri-kwai-er", "membutuhkan"],
       ["open standard", "ou-pen sten-dard", "standar terbuka (semua vendor)"]
     ]
+  },
+  {
+    "lab": 15,
+    "topic": "Port Security (Jurus A-P-S-M-V & 3 Violation Mode)",
+    "en_q": "Why does 'switchport port-security' fail on a dynamic port, and what are the three port security violation modes?",
+    "id_q": "Mengapa perintah 'switchport port-security' ditolak pada port dinamis, dan sebutkan 3 mode hukuman (violation) Port Security?",
+    "answer": "Port wajib diubah ke 'switchport mode access' dulu. 3 Mode Violation: shutdown (default: matikan port err-disabled + log + hitung), restrict (buang paket + log + hitung), protect (buang paket diam-diam tanpa log).",
+    "trick": "Jurus 5 Huruf A-P-S-M-V: Access -> Port-security -> Sticky (lem MAC otomatis) -> Maximum -> Violation (shutdown/restrict/protect)!",
+    "vocab": [
+      ["unauthorized", "an-o-to-raizd", "tidak sah / tanpa izin"],
+      ["violation", "vai-o-lei-syen", "pelanggaran keamanan"]
+    ]
+  },
+  {
+    "lab": 15,
+    "topic": "Recovery Port Secure-shutdown (err-disabled)",
+    "en_q": "After a port security violation puts interface Fa0/1 into Secure-shutdown (err-disabled) and the rogue device is unplugged, which commands restore the port?",
+    "id_q": "Setelah pelanggaran Port Security membuat Fa0/1 menjadi Secure-shutdown (err-disabled) dan perangkat asing dicabut, perintah apa untuk memulihkannya?",
+    "answer": "Masuk interface fa0/1 -> ketik 'shutdown' terlebih dahulu, LALU ketik 'no shutdown'. Verifikasi: show port-security interface fa0/1.",
+    "trick": "Kalau cuma ketik 'no shutdown' doang, gembok tidak akan terbuka! Wajib 2 langkah berurutan: 'shutdown' dulu, baru 'no shutdown'!",
+    "vocab": [
+      ["restore", "ri-stor", "memulihkan / mengembalikan"],
+      ["err-disabled", "er-dis-ei-beld", "mati paksa karena error keamanan"]
+    ]
   }
 ]

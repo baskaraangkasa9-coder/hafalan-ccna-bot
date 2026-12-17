@@ -13,7 +13,7 @@ Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41
 - [x] Lab 12 (Switch Virtual Interface / SVI)
 - [x] Lab 13 (DHCP di MLS)
 - [x] Lab 14 (Trunk di MLS)
-- [ ] Lab 15 (Port Security)
+- [x] Lab 15 (Port Security)
 - [ ] Lab 16 – Lab 20 (STP, PVST, Portfast, EtherChannel LACP/PAGP/L3)
 - [ ] Lab 21 – Lab 25 (Telnet/SSH Switch, Static Routing 1–2, OSPF 1)
 - [ ] Lab 26 – Lab 30 (OSPF 2, EIGRP, Standard ACL 1–2, Named Standard ACL)
