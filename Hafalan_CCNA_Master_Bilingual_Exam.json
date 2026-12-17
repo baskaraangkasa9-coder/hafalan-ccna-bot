@@ -335,5 +335,29 @@
       ["leased", "list", "disewakan / dipinjamkan"],
       ["currently", "ka-rent-li", "saat ini"]
     ]
+  },
+  {
+    "lab": 14,
+    "topic": "Trunk di MLS 3560 (Jurus 'E dulu baru M')",
+    "en_q": "When configuring 'switchport mode trunk' on a Cisco 3560 MLS, the switch shows 'Command rejected: An interface whose trunk encapsulation is Auto can not be configured to trunk mode.' Which command must be entered first?",
+    "id_q": "Saat mengetik 'switchport mode trunk' di MLS 3560 muncul error 'Command rejected... encapsulation is Auto'. Perintah apa yang wajib diketik lebih dulu?",
+    "answer": "switchport trunk encapsulation dot1q (baru setelah itu ketik: switchport mode trunk).",
+    "trick": "Ingat jurus 'E dulu baru M'! MLS 3560 bisa 2 bahasa (dot1q & ISL), jadi pilih Encapsulation (dot1q) dulu baru Mode (trunk)!",
+    "vocab": [
+      ["rejected", "ri-jek-ted", "ditolak"],
+      ["encapsulation", "en-kap-su-lei-syen", "enkapsulasi / metode pembungkusan"]
+    ]
+  },
+  {
+    "lab": 14,
+    "topic": "Perbedaan IEEE 802.1Q (dot1q) vs ISL",
+    "en_q": "Why does a Cisco 3560 MLS require 'switchport trunk encapsulation dot1q', while a Cisco 2960 switch does not?",
+    "id_q": "Mengapa Cisco 3560 MLS membutuhkan perintah 'switchport trunk encapsulation dot1q', sedangkan Switch 2960 tidak?",
+    "answer": "Karena MLS 3560 mendukung 2 protokol trunk (802.1Q/dot1q dan ISL milik Cisco) dengan default Auto, sedangkan Switch 2960 hanya mendukung 802.1Q saja.",
+    "trick": "2960 = cuma bisa 1 bahasa (dot1q), langsung jalan. 3560 = bisa 2 bahasa (dot1q & ISL jadul), harus pilih bahasa dot1q dulu!",
+    "vocab": [
+      ["require", "ri-kwai-er", "membutuhkan"],
+      ["open standard", "ou-pen sten-dard", "standar terbuka (semua vendor)"]
+    ]
   }
 ]
