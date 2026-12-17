@@ -287,5 +287,29 @@
       ["exclude", "iks-klud", "mengecualikan / tidak diikutkan"],
       ["conflict", "kon-flikt", "bentrok alamat IP"]
     ]
+  },
+  {
+    "lab": 12,
+    "topic": "SVI — Switch Virtual Interface (Jurus 4 Babak)",
+    "en_q": "What is a Switch Virtual Interface (SVI) on a Multilayer Switch, and what are the 4 steps to configure Inter-VLAN routing on an MLS?",
+    "id_q": "Apa itu SVI pada Multilayer Switch (MLS), dan apa 4 langkah konfigurasi Inter-VLAN routing di MLS?",
+    "answer": "SVI = interface virtual milik VLAN (interface vlan 10/20) yang diberi IP Gateway tanpa Router terpisah. 4 Babak: (1) Buat VLAN, (2) Masukin port (access), (3) Kasih IP di 'interface vlan X', (4) Aktifkan 'ip routing'.",
+    "trick": "Analogi Gedung: 1) Bikin ruangan (vlan 10), 2) Masukin PC (fa0/1-2), 3) Pasang pintu ruangan (interface vlan 10 + IP), 4) Buka kunci lorong antar-ruangan (ip routing)!",
+    "vocab": [
+      ["multilayer switch", "mal-ti-lei-yer swic", "switch Layer 3 (2-in-1 switch + router)"],
+      ["virtual interface", "ver-cu-el in-ter-feis", "interface virtual di dalam sistem"]
+    ]
+  },
+  {
+    "lab": 12,
+    "topic": "Perintah Sakti 'ip routing' pada MLS",
+    "en_q": "PC1 in VLAN 10 can ping its SVI gateway (10.10.10.1), but cannot ping PC3 in VLAN 20 (20.20.20.2) on the same Multilayer Switch. Which global command fixes this?",
+    "id_q": "PC1 di VLAN 10 bisa ping gateway SVI-nya (10.10.10.1), tapi gagal ping PC3 di VLAN 20 pada MLS yang sama. Perintah global apa solusinya?",
+    "answer": "ip routing (diketik di Global Configuration Mode: MLS1(config)# ip routing).",
+    "trick": "Bawaan pabrik MLS otak routing-nya MATI! Tanpa 'ip routing', PC cuma bisa sentuh pintunya sendiri (.1), tidak bisa menyeberang ke ruangan VLAN lain!",
+    "vocab": [
+      ["enable", "e-nei-bel", "mengaktifkan"],
+      ["gateway", "geit-wei", "pintu gerbang keluar jaringan"]
+    ]
   }
 ]
