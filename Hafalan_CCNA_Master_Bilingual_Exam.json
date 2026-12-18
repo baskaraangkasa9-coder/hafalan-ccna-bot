@@ -515,5 +515,29 @@
       ["switched", "swict", "bekerja di Layer 2 (Switch)"],
       ["routed", "rau-ted", "bekerja di Layer 3 (Router / ber-IP)"]
     ]
+  },
+  {
+    "lab": 21,
+    "topic": "Enable Telnet di Switch (Jurus I-U-L-E)",
+    "en_q": "What are the four steps to enable Telnet remote access on a Cisco Layer 2 switch, and which interface receives the management IP?",
+    "id_q": "Sebutkan 4 langkah mengaktifkan remote Telnet pada Switch Layer 2 Cisco, dan di interface mana IP manajemen dipasang?",
+    "answer": "IP Manajemen dipasang di 'interface vlan 1' (+ no shutdown). 4 Langkah (I-U-L-E): (I) IP di interface vlan 1, (U) username <user> password <pass>, (L) line vty 0 3 -> login local, (E) enable secret <pass>.",
+    "trick": "Ingat I-U-L-E: IP vlan 1 -> User -> Line vty (login local) -> Enable secret! Telnet pakai TCP 23 (teks polos/tidak aman).",
+    "vocab": [
+      ["remote access", "ri-mout ek-ses", "akses jarak jauh lewat jaringan"],
+      ["plaintext", "plein-tekst", "teks polos tanpa enkripsi"]
+    ]
+  },
+  {
+    "lab": 21,
+    "topic": "Error '% No password set.' saat Remote Enable",
+    "en_q": "A technician successfully logs into SW1 via Telnet to 'SW1>', but entering 'enable' returns '% No password set.' Which command fixes this?",
+    "id_q": "Seorang teknisi berhasil login Telnet sampai 'SW1>', tetapi saat mengetik 'enable' muncul '% No password set.' Perintah apa solusinya?",
+    "answer": "enable secret <PASSWORD> (di Global Configuration Mode). Cisco memblokir akses remote ke mode Privileged EXEC (#) jika password enable belum diatur.",
+    "trick": "Selalu pakai 'enable secret' (terenkripsi), jangan 'enable password' (plaintext)! Kalau lupa, pasti mentok di '% No password set.'!",
+    "vocab": [
+      ["authenticate", "o-ten-ti-keit", "memverifikasi identitas / login"],
+      ["vty", "vi-ti-wai", "Virtual Teletype (pintu masuk remote)"]
+    ]
   }
 ]
