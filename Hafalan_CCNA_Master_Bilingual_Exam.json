@@ -407,5 +407,17 @@
       ["increments of 4096", "in-kri-ments ov 4096", "kelipatan 4096"],
       ["blocking", "blo-king", "diblokir sementara (lampu oranye)"]
     ]
+  },
+  {
+    "lab": 16,
+    "topic": "PVST+ (Per-VLAN Spanning Tree) & Extended System ID",
+    "en_q": "What is the main benefit of Cisco PVST+, and why does 'spanning-tree vlan 10 priority 4096' display as Priority 4106?",
+    "id_q": "Apa keuntungan utama Cisco PVST+, dan mengapa 'spanning-tree vlan 10 priority 4096' tampil sebagai Priority 4106?",
+    "answer": "PVST+ membuat 1 Root Bridge & pohon STP terpisah untuk setiap VLAN sehingga bisa Load Balancing antar kabel. Angka 4106 berasal dari Bridge Priority (4096) + Extended System ID / Nomor VLAN (10).",
+    "trick": "PVST = tiap VLAN punya Raja sendiri! Rumus angka di CLI: Priority + Nomor VLAN (4096 + 10 = 4106). Cek khusus VLAN 10: show spanning-tree vlan 10.",
+    "vocab": [
+      ["load balancing", "loud be-len-sing", "pembagian beban trafik antar jalur"],
+      ["extended system id", "iks-ten-ded sis-tem ai-di", "nomor VLAN yang ditambahkan ke priority"]
+    ]
   }
 ]
