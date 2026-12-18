@@ -419,5 +419,29 @@
       ["load balancing", "loud be-len-sing", "pembagian beban trafik antar jalur"],
       ["extended system id", "iks-ten-ded sis-tem ai-di", "nomor VLAN yang ditambahkan ke priority"]
     ]
+  },
+  {
+    "lab": 17,
+    "topic": "Spanning Tree PortFast & 4 Fase STP",
+    "en_q": "What is the purpose of STP PortFast, and on which type of switch port should it be enabled?",
+    "id_q": "Apa tujuan fitur STP PortFast, dan pada jenis port switch apa fitur ini boleh diaktifkan?",
+    "answer": "PortFast langsung melompati fase oranye STP (Blocking/Listening/Learning 30–50 detik) ke Forwarding (HIJAU) dalam 0 detik. HANYA boleh diaktifkan pada Access Port (end device/PC/server), BUKAN antar-switch!",
+    "trick": "PortFast = jalur VIP 0 detik langsung hijau buat PC! Perintahnya: switchport mode access -> spanning-tree portfast.",
+    "vocab": [
+      ["end device", "end di-vais", "perangkat akhir (PC, printer, server)"],
+      ["forward delay", "for-ward di-lei", "waktu tunggu Listening 15s + Learning 15s"]
+    ]
+  },
+  {
+    "lab": 17,
+    "topic": "Pasangan Keamanan PortFast: BPDU Guard",
+    "en_q": "Which STP feature should be combined with PortFast to automatically put an access port into err-disabled state if a switch (BPDU) is connected?",
+    "id_q": "Fitur STP apa yang dipasangkan dengan PortFast untuk otomatis mematikan port (err-disabled) jika ada switch asing (BPDU) dicolok?",
+    "answer": "BPDU Guard (perintah: spanning-tree bpduguard enable).",
+    "trick": "PortFast + BPDU Guard = pasangan sejati ujian CCNA! Ada switch ilegal nyolok ke port PC? BPDU Guard langsung gembok port jadi err-disabled!",
+    "vocab": [
+      ["bpdu guard", "bi-pi-di-yu gard", "pelindung port PortFast dari sinyal switch"],
+      ["accidentally", "ek-si-den-te-li", "secara tidak sengaja"]
+    ]
   }
 ]
