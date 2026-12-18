@@ -467,5 +467,29 @@
       ["in use", "in yus", "sedang aktif digunakan"],
       ["aggregated", "e-gri-gei-ted", "digabungkan menjadi satu jalur"]
     ]
+  },
+  {
+    "lab": 19,
+    "topic": "EtherChannel PAgP (Cisco Proprietary) & Mode Desirable/Auto",
+    "en_q": "Which protocol is Cisco-proprietary for EtherChannel negotiation, and which mode combinations form a PAgP EtherChannel?",
+    "id_q": "Protokol EtherChannel mana yang eksklusif milik Cisco, dan kombinasi mode apa yang berhasil membentuk PAgP?",
+    "answer": "PAgP (Port Aggregation Protocol). Kombinasi berhasil: desirable+desirable = JADI, desirable+auto = JADI, auto+auto = GAGAL! Perintah: channel-group 1 mode desirable/auto.",
+    "trick": "Hafal pasangan hurufnya: LACP = A-P (Active/Passive, semua merek kayak USB-C). PAgP = D-A (Desirable/Auto, khusus Cisco kayak Lightning iPhone)!",
+    "vocab": [
+      ["cisco proprietary", "sis-ko pro-prai-e-te-ri", "eksklusif milik Cisco saja"],
+      ["compatible", "kem-pe-ti-bel", "cocok / kompatibel"]
+    ]
+  },
+  {
+    "lab": 19,
+    "topic": "Troubleshooting EtherChannel (Beda Protokol & Suspended)",
+    "en_q": "Why does an EtherChannel fail when SW1 uses 'mode active' and SW2 uses 'mode desirable', and what does flag '(s)' mean in 'show etherchannel summary'?",
+    "id_q": "Mengapa EtherChannel gagal jika SW1 pakai 'mode active' dan SW2 pakai 'mode desirable', serta apa arti tanda '(s)' di 'show etherchannel summary'?",
+    "answer": "Karena beda protokol ('active' = LACP, 'desirable' = PAgP) tidak bisa dicampur! Tanda '(s)' artinya 'suspended' (port ditangguhkan/tidak cocok speed, duplex, atau belum terhubung).",
+    "trick": "Dilarang campur LACP + PAgP! Kalau mau ganti protokol di port yang sama, hapus dulu 'no channel-group 1' dan 'no interface port-channel 1'.",
+    "vocab": [
+      ["suspended", "ses-pen-ded", "ditangguhkan / dinonaktifkan sementara"],
+      ["remote port", "ri-mout port", "port di switch seberang"]
+    ]
   }
 ]
