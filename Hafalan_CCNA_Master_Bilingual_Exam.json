@@ -563,5 +563,29 @@
       ["connection refused", "ke-nek-syen ri-fyuzd", "koneksi ditolak oleh perangkat tujuan"],
       ["restrict", "ri-strikt", "membatasi akses"]
     ]
+  },
+  {
+    "lab": 23,
+    "topic": "Static Routing — Rumus 3 Bagian 'ip route'",
+    "en_q": "Which command on R1 configures a static route to destination network 192.168.2.0/24 via next-hop IP 12.12.12.2?",
+    "id_q": "Perintah apa pada R1 untuk membuat rute statis menuju jaringan 192.168.2.0/24 melalui IP Next-Hop 12.12.12.2?",
+    "answer": "ip route 192.168.2.0 255.255.255.0 12.12.12.2 (harus 2 arah: R2 juga wajib diberi rute pulang ke 192.168.1.0/24 via 12.12.12.1!).",
+    "trick": "Rumus 3 Bagian: ip route [TUJUAN] [MASK] [PINTU TETANGGA]. Ingat wajib 2 arah (pergi & pulang), dan tulis alamat network (.0) bukan IP PC!",
+    "vocab": [
+      ["next-hop", "nekst-hop", "IP pintu gerbang router tetangga"],
+      ["routing table", "rau-ting tei-bel", "tabel peta jalan router (show ip route)"]
+    ]
+  },
+  {
+    "lab": 23,
+    "topic": "Membaca 'show ip route' (C, S, & Administrative Distance)",
+    "en_q": "In 'show ip route', what do codes 'C' and 'S' represent, and what does '[1/0]' mean on a static route?",
+    "id_q": "Pada output 'show ip route', apa arti huruf 'C' dan 'S', serta apa maksud angka '[1/0]' pada static route?",
+    "answer": "C = Directly Connected (AD = 0). S = Static Route (AD = 1). Di dalam [1/0], angka 1 adalah Administrative Distance (nilai kepercayaan rute, makin kecil makin dipercaya) dan 0 adalah Metric.",
+    "trick": "Hafal AD wajib CCNA: Connected = 0, Static = 1, EIGRP = 90, OSPF = 110! Lewat 2 Router, TTL ping turun 2 (128 → 126)!",
+    "vocab": [
+      ["directly connected", "dai-rekt-li ke-nek-ted", "jaringan yang nempel langsung di port router"],
+      ["administrative distance", "ad-mi-nis-trei-tiv dis-tens", "tingkat kepercayaan rute (makin kecil makin utama)"]
+    ]
   }
 ]
