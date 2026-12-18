@@ -443,5 +443,29 @@
       ["bpdu guard", "bi-pi-di-yu gard", "pelindung port PortFast dari sinyal switch"],
       ["accidentally", "ek-si-den-te-li", "secara tidak sengaja"]
     ]
+  },
+  {
+    "lab": 18,
+    "topic": "EtherChannel LACP (IEEE 802.3ad) & Mode Active/Passive",
+    "en_q": "What is the purpose of EtherChannel, and which LACP mode combinations successfully form a Layer 2 EtherChannel?",
+    "id_q": "Apa fungsi utama EtherChannel, dan kombinasi mode LACP mana saja yang berhasil membentuk EtherChannel?",
+    "answer": "EtherChannel menggabungkan 2–8 kabel fisik menjadi 1 link logis (Port-Channel) agar tidak diblokir STP, menambah bandwidth, dan redundan. LACP (Open Standard): active+active = JADI, active+passive = JADI, passive+passive = GAGAL!",
+    "trick": "EtherChannel = ikat 3 sedotan jadi 1 pipa besar (semua hijau, 3x kecepatan!). LACP: active (pengajak) + passive (pemalu). Perintah: channel-group 1 mode active/passive.",
+    "vocab": [
+      ["bundle", "ban-del", "mengikat / menggabungkan beberapa kabel"],
+      ["open standard", "ou-pen sten-dard", "standar terbuka (semua vendor)"]
+    ]
+  },
+  {
+    "lab": 18,
+    "topic": "Membaca Output 'show etherchannel summary' (SU & P)",
+    "en_q": "In 'show etherchannel summary', what do the flags Po1(SU) and Fa0/1(P) indicate?",
+    "id_q": "Pada output 'show etherchannel summary', apa arti tanda Po1(SU) dan Fa0/1(P)?",
+    "answer": "Po1(SU) = Port-channel 1 bertipe Layer 2 (S) dan sedang aktif dipakai / in Use (U). Fa0/1(P) = port fisik Fa0/1 berhasil masuk ke dalam Port-channel (P).",
+    "trick": "Ingat SU-P (SUP)! S=Layer 2, U=in Use (aktif), P=in Port-channel. Kalau muncul (SD) artinya Down (gagal)!",
+    "vocab": [
+      ["in use", "in yus", "sedang aktif digunakan"],
+      ["aggregated", "e-gri-gei-ted", "digabungkan menjadi satu jalur"]
+    ]
   }
 ]
