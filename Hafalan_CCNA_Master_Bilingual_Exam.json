@@ -539,5 +539,29 @@
       ["authenticate", "o-ten-ti-keit", "memverifikasi identitas / login"],
       ["vty", "vi-ti-wai", "Virtual Teletype (pintu masuk remote)"]
     ]
+  },
+  {
+    "lab": 22,
+    "topic": "Enable SSH di Switch (Jurus 5 Huruf H-D-C-U-T)",
+    "en_q": "What are the five required steps to enable SSH (TCP 22) and disable Telnet on a Cisco switch?",
+    "id_q": "Sebutkan 5 langkah wajib mengaktifkan SSH (TCP 22) dan menonaktifkan Telnet pada Cisco switch!",
+    "answer": "H-D-C-U-T: (H) hostname SW1, (D) ip domain-name idn.id, (C) crypto key generate rsa (modulus 1024/2048), (U) username ssh password 123, (T) line vty 0 4 -> transport input ssh -> login local.",
+    "trick": "Ingat H-D-C-U-T! Wajib ada Hostname + Domain-name dulu sebelum 'crypto key generate rsa'. 'transport input ssh' otomatis memblokir Telnet!",
+    "vocab": [
+      ["modulus", "mo-dyu-les", "panjang bit kunci enkripsi RSA (min 1024 untuk SSHv2)"],
+      ["encrypted", "en-krip-ted", "terenkripsi / aman dari penyadapan"]
+    ]
+  },
+  {
+    "lab": 22,
+    "topic": "Uji Login SSH & Blokir Telnet (TCP 22 vs 23)",
+    "en_q": "Which command tests SSH login from a Cisco/Packet Tracer PC CLI, and why is 'transport input ssh' critical on VTY lines?",
+    "id_q": "Perintah apa untuk uji login SSH dari Command Prompt PC, dan mengapa 'transport input ssh' penting di line VTY?",
+    "answer": "Perintah uji: 'ssh -l <username> <IP>' (huruf L kecil!). 'transport input ssh' memastikan VTY HANYA menerima koneksi SSH terenkripsi (TCP 22) dan menolak Telnet (TCP 23).",
+    "trick": "Hati-hati saat uji di PC: pakai '-l' (huruf L kecil = login), BUKAN angka 1! Begitu 'transport input ssh' aktif, Telnet langsung 'Connection refused'!",
+    "vocab": [
+      ["connection refused", "ke-nek-syen ri-fyuzd", "koneksi ditolak oleh perangkat tujuan"],
+      ["restrict", "ri-strikt", "membatasi akses"]
+    ]
   }
 ]
