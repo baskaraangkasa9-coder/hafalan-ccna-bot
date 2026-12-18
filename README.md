@@ -18,7 +18,7 @@ Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41
 - [x] Lab 17 (Spanning Tree PortFast)
 - [x] Lab 18 (EtherChannel LACP)
 - [x] Lab 19 (EtherChannel PAgP)
-- [ ] Lab 20 (EtherChannel Layer 3)
+- [x] Lab 20 (EtherChannel Layer 3)
 - [ ] Lab 21 – Lab 25 (Telnet/SSH Switch, Static Routing 1–2, OSPF 1)
 - [ ] Lab 26 – Lab 30 (OSPF 2, EIGRP, Standard ACL 1–2, Named Standard ACL)
 - [ ] Lab 31 – Lab 35 (ACL Telnet, Extended ACL 1–2, Static NAT, Dynamic NAT)

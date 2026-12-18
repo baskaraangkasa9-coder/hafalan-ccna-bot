@@ -491,5 +491,29 @@
       ["suspended", "ses-pen-ded", "ditangguhkan / dinonaktifkan sementara"],
       ["remote port", "ri-mout port", "port di switch seberang"]
     ]
+  },
+  {
+    "lab": 20,
+    "topic": "EtherChannel Layer 3 ('no switchport' & Routed Port)",
+    "en_q": "How do you configure a Layer 3 EtherChannel on a Cisco Multilayer Switch (MLS), and where must the IP address be assigned?",
+    "id_q": "Bagaimana cara konfigurasi EtherChannel Layer 3 pada MLS Cisco, dan di interface mana IP Address wajib dipasang?",
+    "answer": "Di port fisik (interface range fa0/1-3) ketik 'no switchport' lalu 'channel-group 1 mode on'. Alamat IP WAJIB dipasang pada 'interface port-channel 1' (bukan di port fisiknya!).",
+    "trick": "'no switchport' = mantra sakti ubah port Switch Layer 2 jadi port Router Layer 3! IP selalu dipasang di pipa 'port-channel 1'!",
+    "vocab": [
+      ["routed port", "rau-ted port", "port Layer 3 pada MLS yang bisa diberi IP"],
+      ["logical interface", "lo-ji-kel in-ter-feis", "interface virtual (Port-channel 1)"]
+    ]
+  },
+  {
+    "lab": 20,
+    "topic": "Perbedaan Po1(SU) vs Po1(RU) di EtherChannel Summary",
+    "en_q": "In 'show etherchannel summary', what is the difference between 'Po1(SU)' and 'Po1(RU)'?",
+    "id_q": "Pada output 'show etherchannel summary', apa perbedaan antara 'Po1(SU)' dan 'Po1(RU)'?",
+    "answer": "Po1(SU) = EtherChannel Layer 2 (S = Switched, U = in Use). Po1(RU) = EtherChannel Layer 3 (R = Routed, U = in Use) yang memiliki alamat IP.",
+    "trick": "S = Switch (Layer 2) | R = Router (Layer 3) | U = in Use (Aktif!). Kalau 'mode on' (static), kolom Protocol tampil tanda '-'.",
+    "vocab": [
+      ["switched", "swict", "bekerja di Layer 2 (Switch)"],
+      ["routed", "rau-ted", "bekerja di Layer 3 (Router / ber-IP)"]
+    ]
   }
 ]
