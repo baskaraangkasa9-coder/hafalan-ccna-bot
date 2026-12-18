@@ -383,5 +383,29 @@
       ["restore", "ri-stor", "memulihkan / mengembalikan"],
       ["err-disabled", "er-dis-ei-beld", "mati paksa karena error keamanan"]
     ]
+  },
+  {
+    "lab": 16,
+    "topic": "Spanning Tree Protocol (STP) & Pemilihan Root Bridge",
+    "en_q": "What is the purpose of STP (IEEE 802.1D), and how does STP elect the Root Bridge?",
+    "id_q": "Apa fungsi utama STP (IEEE 802.1D), dan bagaimana cara STP memilih Root Bridge?",
+    "answer": "STP mencegah Layer 2 switching loop pada jalur cadangan (redundant) dengan memblokir 1 port (Altn BLK). Root Bridge dipilih dari Bridge ID TERKECIL: (1) Bridge Priority terkecil (default 32768), (2) jika seri, MAC Address terkecil.",
+    "trick": "Di STP yang PALING KECIL yang menang jadi Raja! Semua port di Root Bridge pasti hijau (Desg FWD), tidak ada yang BLK.",
+    "vocab": [
+      ["redundancy", "ri-dan-den-si", "jalur cadangan antar-switch"],
+      ["root bridge", "rut brij", "switch pusat / raja STP"]
+    ]
+  },
+  {
+    "lab": 16,
+    "topic": "STP Bridge Priority (Kelipatan 4096) & 3 Role Port",
+    "en_q": "Why does 'spanning-tree vlan 1 priority 10' fail, and what are the three port roles shown in 'show spanning-tree'?",
+    "id_q": "Mengapa perintah 'spanning-tree vlan 1 priority 10' ditolak, dan apa 3 peran (role) port pada 'show spanning-tree'?",
+    "answer": "Bridge Priority WAJIB kelipatan 4096 (contoh: spanning-tree vlan 1 priority 4096). 3 Role Port: Desg FWD (aktif), Root FWD (jalur menuju Root Bridge), Altn BLK (cadangan diblokir/oranye).",
+    "trick": "Ingat angka sakti 4096! Default 32768 (+ VLAN 1 = 32769). Mau rebut tahta Raja? Set ke 4096!",
+    "vocab": [
+      ["increments of 4096", "in-kri-ments ov 4096", "kelipatan 4096"],
+      ["blocking", "blo-king", "diblokir sementara (lampu oranye)"]
+    ]
   }
 ]
