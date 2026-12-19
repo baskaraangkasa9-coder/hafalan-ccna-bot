@@ -587,5 +587,29 @@
       ["directly connected", "dai-rekt-li ke-nek-ted", "jaringan yang nempel langsung di port router"],
       ["administrative distance", "ad-mi-nis-trei-tiv dis-tens", "tingkat kepercayaan rute (makin kecil makin utama)"]
     ]
+  },
+  {
+    "lab": 24,
+    "topic": "Static Routing Multi-Hop (3 Router: R1 — R2 — R3)",
+    "en_q": "In a 3-router topology (R1 — R2 — R3), which next-hop IP must R1 use to reach remote networks behind R3, and what is the ping TTL from PC1 to PC2?",
+    "id_q": "Pada topologi 3 Router (R1 — R2 — R3), IP Next-Hop mana yang wajib dipakai R1 untuk menuju jaringan di belakang R3, dan berapa TTL ping PC1 ke PC2?",
+    "answer": "R1 wajib memakai Next-Hop tetangga terdekatnya yaitu R2 (12.12.12.2), BUKAN langsung IP R3! Karena melewati 3 Router, TTL turun 3: 128 - 3 = 125.",
+    "trick": "Next-Hop selalu pintu tetangga tepat di depan mata! Setiap 1 kabel antar-router wajib 1 network berbeda (R1-R2 = 12.12.12.x, R2-R3 = 23.23.23.x).",
+    "vocab": [
+      ["multi-hop", "mal-ti hop", "melewati lebih dari satu router"],
+      ["adjacent", "e-jei-sen", "tetangga langsung (1 kabel)"]
+    ]
+  },
+  {
+    "lab": 24,
+    "topic": "Aturan Pembagian IP pada Router (1 Kabel = 1 Network)",
+    "en_q": "Why must Fa0/0 and Fa0/1 on a Cisco router be configured in different IP subnets?",
+    "id_q": "Mengapa interface Fa0/0 dan Fa0/1 pada sebuah Router Cisco wajib menggunakan subnet/network IP yang berbeda?",
+    "answer": "Karena Router menghubungkan jaringan (broadcast domain) yang berbeda. Setiap interface Router mewakili 1 jaringan berbeda; jika diset 1 subnet yang sama akan error 'overlaps'.",
+    "trick": "Aturan Router: 4 kabel = 4 nama jalan berbeda! Kode hafal lab: 12.12.12.x = kabel R1-R2 (.1 di R1, .2 di R2), 23.23.23.x = kabel R2-R3 (.2 di R2, .3 di R3)!",
+    "vocab": [
+      ["overlaps", "ou-ver-leps", "tumpang tindih (bentrok subnet antar-interface)"],
+      ["scalability", "skei-le-bi-li-ti", "kemudahan saat jaringan diperbesar"]
+    ]
   }
 ]
