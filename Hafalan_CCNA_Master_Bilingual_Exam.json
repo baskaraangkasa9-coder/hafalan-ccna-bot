@@ -611,5 +611,29 @@
       ["overlaps", "ou-ver-leps", "tumpang tindih (bentrok subnet antar-interface)"],
       ["scalability", "skei-le-bi-li-ti", "kemudahan saat jaringan diperbesar"]
     ]
+  },
+  {
+    "lab": 25,
+    "topic": "Dynamic Routing OSPF — Wildcard Mask & Area 0",
+    "en_q": "Which commands configure single-area OSPF (Process ID 1, Area 0) on R1 to advertise directly connected networks 12.12.12.0/24 and 192.168.1.0/24?",
+    "id_q": "Perintah apa di R1 untuk mengaktifkan OSPF (Process ID 1, Area 0) dan mengumumkan jaringan langsung 12.12.12.0/24 serta 192.168.1.0/24?",
+    "answer": "router ospf 1 → network 12.12.12.0 0.0.0.255 area 0 → network 192.168.1.0 0.0.0.255 area 0. Di OSPF hanya umumkan jaringan yang NEMPEL langsung (C) di router itu sendiri!",
+    "trick": "Wildcard Mask adalah kebalikan Subnet Mask (255.255.255.255 dikurangi Subnet Mask): /24 (255.255.255.0) jadi 0.0.0.255! Area 0 = Backbone Area (wajib ada di OSPF).",
+    "vocab": [
+      ["wildcard mask", "waild-kard mask", "kebalikan subnet mask (0 = harus cocok, 255 = bebas)"],
+      ["backbone area", "bek-boun e-ri-a", "area utama pusat OSPF (Area 0)"]
+    ]
+  },
+  {
+    "lab": 25,
+    "topic": "Verifikasi OSPF: 'show ip route' (O, AD 110) & 'show ip ospf neighbor'",
+    "en_q": "In 'show ip route', what does 'O 192.168.2.0/24 [110/3]' mean, and what neighbor state confirms OSPF adjacency is completely established?",
+    "id_q": "Pada 'show ip route', apa arti 'O 192.168.2.0/24 [110/3]', dan status apa di 'show ip ospf neighbor' yang menandakan tetangga OSPF sudah 100% tersambung?",
+    "answer": "'O' = rute dipelajari dari OSPF, '110' = Administrative Distance default OSPF, '3' = Cost/Metric OSPF. Status tetangga yang sehat dan lengkap adalah FULL (misal FULL/DR atau FULL/BDR).",
+    "trick": "Hafal angka wajib CCNA: OSPF AD = 110 (lebih besar dari Static = 1 & EIGRP = 90). Cek tetangga pakai 'show ip ospf neighbor' → wajib ketemu kata FULL!",
+    "vocab": [
+      ["adjacency", "e-jei-sen-si", "hubungan ketetanggaan OSPF yang sudah penuh (FULL)"],
+      ["metric / cost", "me-trik / kost", "biaya jalur OSPF berdasarkan bandwidth (makin kecil makin cepat)"]
+    ]
   }
 ]

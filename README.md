@@ -23,7 +23,7 @@ Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41
 - [x] Lab 22 (Enable SSH di Switch — Bab 2 Switching TAMAT!)
 - [x] Lab 23 (Static Routing — Skenario 1)
 - [x] Lab 24 (Static Routing — Skenario 2: 3 Router)
-- [ ] Lab 25 (Dynamic Routing OSPF — Skenario 1)
+- [x] Lab 25 (Dynamic Routing OSPF — Skenario 1)
 - [ ] Lab 26 – Lab 30 (OSPF 2, EIGRP, Standard ACL 1–2, Named Standard ACL)
 - [ ] Lab 31 – Lab 35 (ACL Telnet, Extended ACL 1–2, Static NAT, Dynamic NAT)
 - [ ] Lab 36 – Lab 41 (NAT Overload, Port Forwarding, GRE Tunnel, HSRP, IPv6, WLC)
