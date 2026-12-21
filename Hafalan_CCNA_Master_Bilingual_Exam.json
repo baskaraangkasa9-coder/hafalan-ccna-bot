@@ -635,5 +635,29 @@
       ["adjacency", "e-jei-sen-si", "hubungan ketetanggaan OSPF yang sudah penuh (FULL)"],
       ["metric / cost", "me-trik / kost", "biaya jalur OSPF berdasarkan bandwidth (makin kecil makin cepat)"]
     ]
+  },
+  {
+    "lab": 26,
+    "topic": "Interface-Level OSPF ('ip ospf 1 area 0') Tanpa Wildcard Mask",
+    "en_q": "Which interface-level command enables OSPF Process ID 1 in Area 0 directly on GigabitEthernet0/0 without needing a wildcard mask, and how do you verify active OSPF interfaces?",
+    "id_q": "Perintah apa di dalam interface untuk mengaktifkan OSPF Process ID 1 di Area 0 secara langsung tanpa Wildcard Mask, dan perintah apa untuk mengecek interface mana saja yang sudah aktif OSPF?",
+    "answer": "Di dalam interface ketik: ip ospf 1 area 0. Untuk mengecek port mana yang sudah aktif OSPF gunakan: show ip ospf interface brief.",
+    "trick": "Jurus M-N-I-O: Masuk port → No shutdown → IP address → OSPF (ip ospf 1 area 0)! Lebih simpel & bebas salah hitung wildcard mask!",
+    "vocab": [
+      ["interface-level", "in-ter-feis le-vel", "konfigurasi langsung di dalam port/interface"],
+      ["redundancy", "ri-dan-den-si", "jalur cadangan (topologi segitiga) agar tahan putus kabel"]
+    ]
+  },
+  {
+    "lab": 26,
+    "topic": "OSPF Equal-Cost Multi-Path (ECMP) Load Balancing",
+    "en_q": "Why does 'show ip route' on R1 display two equal-cost OSPF paths ([110/2]) to reach 23.23.23.0/24 in a triangle topology?",
+    "id_q": "Mengapa 'show ip route' di R1 menampilkan 2 jalur OSPF sekaligus ([110/2]) menuju 23.23.23.0/24 pada topologi segitiga?",
+    "answer": "Karena total Cost (metric) melalui R2 dan melalui R3 sama persis, sehingga OSPF otomatis menjalankan Equal-Cost Multi-Path (ECMP) Load Balancing untuk membagi beban trafik di kedua jalur.",
+    "trick": "Cost sama = OSPF pakai DUA jalur sekaligus (ECMP)! Dan ping PC1→PC2 lewat jalur langsung R1→R2 hanya melewati 2 Router sehingga TTL = 128 - 2 = 126!",
+    "vocab": [
+      ["equal-cost load balancing", "i-kwel kost loud ba-len-sing", "bagi beban otomatis pada beberapa jalur dengan cost sama"],
+      ["shortest path first", "syor-test peth ferst", "algoritma OSPF pencari jalur tercepat/terpendek"]
+    ]
   }
 ]
