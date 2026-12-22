@@ -659,5 +659,29 @@
       ["equal-cost load balancing", "i-kwel kost loud ba-len-sing", "bagi beban otomatis pada beberapa jalur dengan cost sama"],
       ["shortest path first", "syor-test peth ferst", "algoritma OSPF pencari jalur tercepat/terpendek"]
     ]
+  },
+  {
+    "lab": 27,
+    "topic": "Dynamic Routing EIGRP (Cisco Proprietary & AS Number)",
+    "en_q": "Which commands enable EIGRP Autonomous System 1 on R1, disable classful auto-summarization, and advertise 12.12.12.0 and 192.168.1.0, and what happens if R2 uses AS 2?",
+    "id_q": "Perintah apa di R1 untuk mengaktifkan EIGRP AS 1, mematikan auto-summary, dan mengumumkan 12.12.12.0 & 192.168.1.0, serta apa yang terjadi jika R2 memakai AS 2?",
+    "answer": "router eigrp 1 → no auto-summary → network 12.12.12.0 → network 192.168.1.0. Jika R2 memakai AS 2 (berbeda), tetangga EIGRP GAGAL terbentuk karena AS Number wajib sama di semua router!",
+    "trick": "Jurus R-N-N: Router eigrp 1 (AS wajib sama!) → No auto-summary → Network (tanpa wildcard & tanpa area 0!). Ingat EIGRP = Cisco Proprietary (tidak jalan di Huawei/MikroTik/Palo Alto)!",
+    "vocab": [
+      ["cisco proprietary", "sis-ko pro-prai-e-te-ri", "protokol eksklusif buatan khusus Cisco"],
+      ["autonomous system", "o-to-no-mes sis-tem", "nomor grup EIGRP yang wajib sama antar router"]
+    ]
+  },
+  {
+    "lab": 27,
+    "topic": "Kode 'D' (DUAL) & Administrative Distance EIGRP (90)",
+    "en_q": "In 'show ip route', what does code 'D' stand for, what is EIGRP's default internal Administrative Distance, and which protocol wins if both EIGRP and OSPF advertise the same prefix?",
+    "id_q": "Pada 'show ip route', apa kepanjangan kode 'D', berapa Administrative Distance default internal EIGRP, dan protokol mana yang menang jika EIGRP dan OSPF sama-sama punya rute tujuan yang sama?",
+    "answer": "'D' = DUAL (Diffusing Update Algorithm). Default internal AD EIGRP = 90. EIGRP MENANG melawan OSPF (AD 110) karena nilai AD makin kecil makin dipercaya!",
+    "trick": "Urutan AD wajib hafal CCNA & NOC: Connected = 0, Static = 1, EIGRP = 90, OSPF = 110, RIP = 120!",
+    "vocab": [
+      ["DUAL", "du-el", "Diffusing Update Algorithm (algoritma cepat milik EIGRP)"],
+      ["administrative distance", "ad-mi-nis-trei-tiv dis-tens", "tingkat kepercayaan rute (makin kecil makin prioritas)"]
+    ]
   }
 ]
