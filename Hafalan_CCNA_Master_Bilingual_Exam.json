@@ -803,5 +803,29 @@
       ["closest to source", "klou-sest tu sors", "sedekat mungkin dengan pengirim (aturan Extended ACL)"],
       ["protocol", "pro-to-kol", "jenis bahasa layanan jaringan (IP, ICMP, TCP, UDP)"]
     ]
+  },
+  {
+    "lab": 33,
+    "topic": "Extended ACL Filter Port Spesifik ('eq 443' HTTPS vs HTTP 80)",
+    "en_q": "Which Extended ACL command allows ONLY HTTPS (TCP port 443) traffic from any source to Server1 (10.10.10.2) while automatically blocking HTTP (port 80) and ICMP?",
+    "id_q": "Perintah Extended ACL apa untuk mengizinkan HANYA trafik HTTPS (TCP port 443) dari siapa pun ke Server1 (10.10.10.2) sambil otomatis memblokir HTTP (port 80) dan Ping?",
+    "answer": "access-list 101 permit tcp any host 10.10.10.2 eq 443 → interface fa0/1 → ip access-group 101 out. HTTP (port 80) dan ICMP otomatis ditolak oleh 'implicit deny ip any any'!",
+    "trick": "Rumus 6 Bagian: access-list 101 + permit + tcp + any + host 10.10.10.2 + eq 443 ('eq' = equal/sama dengan nomor port!).",
+    "vocab": [
+      ["eq (equal)", "i-kwel", "operator pencocokan 1 nomor port spesifik di Extended ACL"],
+      ["HTTPS (TCP 443)", "eic-ti-ti-pi-es", "protokol web aman terenkripsi SSL/TLS"]
+    ]
+  },
+  {
+    "lab": 33,
+    "topic": "7 Nomor Port Wajib Hafal Ujian CCNA 200-301 & NOC",
+    "en_q": "Match these essential CCNA protocols to their default transport protocol and port numbers: SSH, Telnet, DNS, HTTP, HTTPS, and SNMP.",
+    "id_q": "Sebutkan protokol (TCP/UDP) dan nomor port bawaan dari: SSH, Telnet, DNS, HTTP, HTTPS, dan SNMP (SolarWinds/PRTG)!",
+    "answer": "SSH = TCP 22, Telnet = TCP 23, DNS = UDP/TCP 53, HTTP = TCP 80, HTTPS = TCP 443, SNMP = UDP 161 (FTP = TCP 20/21).",
+    "trick": "Hafal pasangan wajib ujian & Palo Alto kantor: 22-SSH, 23-Telnet, 53-DNS, 80-HTTP, 443-HTTPS, 161-SNMP!",
+    "vocab": [
+      ["least privilege", "list pri-vi-lej", "prinsip keamanan: hanya buka port yang benar-benar dibutuhkan"],
+      ["SNMP (UDP 161)", "es-en-em-pi", "protokol monitoring yang dipakai SolarWinds & PRTG di NOC"]
+    ]
   }
 ]
