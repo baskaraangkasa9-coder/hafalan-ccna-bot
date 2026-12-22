@@ -707,5 +707,29 @@
       ["closest to destination", "klou-sest tu des-ti-nei-syen", "sedekat mungkin dengan tujuan (aturan Standard ACL)"],
       ["outbound", "aut-baund", "arah keluar dari interface router (ip access-group 1 out)"]
     ]
+  },
+  {
+    "lab": 29,
+    "topic": "Standard ACL Rentang IP (Wildcard 0.0.0.3) & Wajib 'permit any'",
+    "en_q": "Which IPv4 addresses are blocked by 'access-list 2 deny 192.168.1.0 0.0.0.3', and why is 'access-list 2 permit any' mandatory right below it?",
+    "id_q": "Alamat IPv4 mana saja yang diblokir oleh 'access-list 2 deny 192.168.1.0 0.0.0.3', dan mengapa baris 'access-list 2 permit any' wajib ditaruh tepat di bawahnya?",
+    "answer": "Wildcard 0.0.0.3 memblokir 4 IP berurutan: 192.168.1.0, .1, .2 (PC1), dan .3 (PC2), sehingga PC3 (.4) selamat. Baris 'permit any' WAJIB ada agar trafik selain .0–.3 tidak ikut terblokir oleh 'implicit deny any'!",
+    "trick": "Jurus D-P-I: Deny spesifik (0.0.0.3 = .0 s/d .3) → Permit any → In (ip access-group 2 in di Fa0/0). Jangan lupa hapus ACL lama sebelum pasang ACL baru!",
+    "vocab": [
+      ["inbound", "in-baund", "arah masuk ke interface router (ip access-group 2 in)"],
+      ["permit any", "per-mit e-ni", "mengizinkan semua IP lain selain yang sudah di-deny di atasnya"]
+    ]
+  },
+  {
+    "lab": 29,
+    "topic": "Logika Pembacaan ACL: Top-Down (First-Match Logic)",
+    "en_q": "What happens if an engineer places 'access-list 2 permit any' ABOVE 'access-list 2 deny 192.168.1.0 0.0.0.3'?",
+    "id_q": "Apa yang terjadi jika seorang engineer menaruh baris 'access-list 2 permit any' DI ATAS 'access-list 2 deny 192.168.1.0 0.0.0.3'?",
+    "answer": "Semua trafik (termasuk PC1 dan PC2 yang seharusnya diblokir) akan LOLOS! Karena router Cisco (dan Firewall Palo Alto) membaca aturan secara top-down (atas ke bawah) dan berhenti di kecocokan pertama (first-match).",
+    "trick": "Hafal aturan urutan ACL & Firewall Palo Alto: Aturan SPESIFIK (deny) selalu di ATAS, aturan UMUM (permit any) selalu di BAWAH!",
+    "vocab": [
+      ["top-down", "top-daun", "pembacaan baris aturan dari urutan paling atas ke bawah"],
+      ["first-match", "ferst-mec", "eksekusi langsung pada aturan pertama yang cocok lalu berhenti"]
+    ]
   }
 ]
