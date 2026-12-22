@@ -26,6 +26,7 @@ Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41
 - [x] Lab 25 (Dynamic Routing OSPF — Skenario 1)
 - [x] Lab 26 (Dynamic Routing OSPF — Skenario 2: Interface-Level & ECMP)
 - [x] Lab 27 (Dynamic Routing EIGRP — DUAL & AD 90)
-- [ ] Lab 28 – Lab 30 (Standard ACL 1–2, Named Standard ACL)
+- [x] Lab 28 (Standard Access List — Skenario 1: Permit Host & Implicit Deny)
+- [ ] Lab 29 – Lab 30 (Standard ACL Skenario 2, Named Standard ACL)
 - [ ] Lab 31 – Lab 35 (ACL Telnet, Extended ACL 1–2, Static NAT, Dynamic NAT)
 - [ ] Lab 36 – Lab 41 (NAT Overload, Port Forwarding, GRE Tunnel, HSRP, IPv6, WLC)

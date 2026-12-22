@@ -683,5 +683,29 @@
       ["DUAL", "du-el", "Diffusing Update Algorithm (algoritma cepat milik EIGRP)"],
       ["administrative distance", "ad-mi-nis-trei-tiv dis-tens", "tingkat kepercayaan rute (makin kecil makin prioritas)"]
     ]
+  },
+  {
+    "lab": 28,
+    "topic": "Standard ACL (1–99) & Aturan Gaib 'Implicit Deny Any'",
+    "en_q": "Why does configuring only 'access-list 1 permit host 192.168.1.3' and applying 'ip access-group 1 out' on Fa0/1 automatically block PC1 (192.168.1.2) with 'Destination host unreachable'?",
+    "id_q": "Mengapa hanya mengetik 'access-list 1 permit host 192.168.1.3' dan memasang 'ip access-group 1 out' di Fa0/1 otomatis memblokir PC1 (192.168.1.2) dengan pesan 'Destination host unreachable'?",
+    "answer": "Karena di akhir setiap ACL Cisco selalu ada aturan tak terlihat 'implicit deny any' — semua IP sumber yang tidak masuk daftar permit otomatis ditolak oleh router!",
+    "trick": "Jurus B-P (Buat & Pasang): 1) access-list 1 permit host 192.168.1.3 → 2) int fa0/1 → ip access-group 1 out. Beda gejala NOC: 'Destination host unreachable' = diblokir ACL, 'Request timed out' = lolos ACL tapi nyangkut/gateway tujuan kosong!",
+    "vocab": [
+      ["implicit deny any", "im-pli-sit di-nai e-ni", "aturan tolak otomatis di paling bawah setiap ACL Cisco"],
+      ["source address", "sors e-dres", "alamat IP pengirim (satu-satunya filter di Standard ACL)"]
+    ]
+  },
+  {
+    "lab": 28,
+    "topic": "Penempatan Standard ACL (Closest to Destination) & Rentang Nomor",
+    "en_q": "What are the numbered ranges for Standard vs Extended IPv4 ACLs, and where should a Standard ACL be placed according to Cisco best practices?",
+    "id_q": "Berapa rentang nomor Standard ACL vs Extended ACL, dan di mana posisi pemasangan terbaik (best practice) untuk Standard ACL?",
+    "answer": "Standard ACL = 1–99 (dan 1300–1999), dipasang SEDEKAT MUNGKIN DENGAN TUJUAN (Closest to Destination). Extended ACL = 100–199 (dan 2000–2699), dipasang sedekat mungkin dengan sumber.",
+    "trick": "Ingat kebalikannya: Standard = dekat TUJUAN (supaya tidak salah blokir jaringan lain), Extended = dekat SUMBER (supaya trafik haram langsung dibuang dari awal)!",
+    "vocab": [
+      ["closest to destination", "klou-sest tu des-ti-nei-syen", "sedekat mungkin dengan tujuan (aturan Standard ACL)"],
+      ["outbound", "aut-baund", "arah keluar dari interface router (ip access-group 1 out)"]
+    ]
   }
 ]
