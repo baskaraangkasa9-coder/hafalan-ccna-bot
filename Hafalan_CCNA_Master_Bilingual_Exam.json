@@ -731,5 +731,29 @@
       ["top-down", "top-daun", "pembacaan baris aturan dari urutan paling atas ke bawah"],
       ["first-match", "ferst-mec", "eksekusi langsung pada aturan pertama yang cocok lalu berhenti"]
     ]
+  },
+  {
+    "lab": 30,
+    "topic": "Named Standard ACL ('ip access-list standard <NAMA>')",
+    "en_q": "Which commands create a Named Standard ACL called 'IZINKAN_PC_1' permitting only host 192.168.1.2 and apply it inbound on Fa0/0?",
+    "id_q": "Perintah apa untuk membuat Named Standard ACL bernama 'IZINKAN_PC_1' yang hanya mengizinkan host 192.168.1.2 lalu memasangnya inbound di Fa0/0?",
+    "answer": "ip access-list standard IZINKAN_PC_1 → permit host 192.168.1.2 → exit → interface fa0/0 → ip access-group IZINKAN_PC_1 in.",
+    "trick": "Jurus I-P-G: Ip access-list standard NAMA (wajib pakai 'ip' di depan & tanpa spasi!) → Permit host → ip access-Group NAMA in (HURUF BESAR/KECIL WAJIB SAMA PERSIS!).",
+    "vocab": [
+      ["named ACL", "neimd ei-si-el", "ACL yang menggunakan nama deskriptif (bukan angka)"],
+      ["case-sensitive", "keis-sen-si-tif", "peka huruf besar dan kecil (IZINKAN_PC_1 ≠ izinkan_pc_1)"]
+    ]
+  },
+  {
+    "lab": 30,
+    "topic": "Keunggulan Named ACL: Edit Per Baris Pakai Sequence Number",
+    "en_q": "What are the two main operational advantages of using a Named ACL over a legacy Numbered ACL on production routers?",
+    "id_q": "Apa 2 keunggulan operasional utama menggunakan Named ACL dibandingkan Numbered ACL cara lama di router produksi kantor?",
+    "answer": "1) Nama deskriptif memudahkan dokumentasi & audit tim NOC (misal ACL_SNMP_SOLARWINDS). 2) Bisa menambah, menyisipkan, atau menghapus 1 baris aturan berdasarkan sequence number (misal 'no 10') tanpa harus menghapus seluruh ACL!",
+    "trick": "Ingat di kantor NOC/Telkom: Named ACL = Jelas dibaca shift lain + Aman diedit per baris pakai sequence number saat live production!",
+    "vocab": [
+      ["sequence number", "si-kwens nam-ber", "nomor urut baris ACL (10, 20, 30) untuk edit/hapus per baris"],
+      ["production network", "pro-dak-syen net-werk", "jaringan operasional aktif di kantor yang tidak boleh downtime"]
+    ]
   }
 ]
