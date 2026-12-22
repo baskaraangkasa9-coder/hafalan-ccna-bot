@@ -827,5 +827,29 @@
       ["least privilege", "list pri-vi-lej", "prinsip keamanan: hanya buka port yang benar-benar dibutuhkan"],
       ["SNMP (UDP 161)", "es-en-em-pi", "protokol monitoring yang dipakai SolarWinds & PRTG di NOC"]
     ]
+  },
+  {
+    "lab": 34,
+    "topic": "Static NAT (1-to-1): Konfigurasi & 'ip nat inside / outside'",
+    "en_q": "Which commands on R1 configure Static NAT mapping internal server 192.168.1.4 to public IP 12.12.12.3, and mark LAN Fa0/0 and WAN Fa0/1 properly?",
+    "id_q": "Perintah apa di R1 untuk membuat Static NAT yang memetakan server lokal 192.168.1.4 ke IP publik 12.12.12.3, serta menandai port LAN Fa0/0 dan WAN Fa0/1?",
+    "answer": "ip nat inside source static 192.168.1.4 12.12.12.3 → interface fa0/0 → ip nat inside → interface fa0/1 → ip nat outside. Cek hasilnya pakai 'show ip nat translations'.",
+    "trick": "Jurus S-I-O: Static (urutan wajib PRIVAT dulu baru PUBLIK!) → Inside (pintu LAN) → Outside (pintu ISP)! Jangan lupa default route ke ISP!",
+    "vocab": [
+      ["static NAT", "ste-tik net", "pemetaan permanen 1-ke-1 antara 1 IP privat dan 1 IP publik"],
+      ["default route", "di-folt raut", "rute 0.0.0.0 0.0.0.0 menuju router ISP"]
+    ]
+  },
+  {
+    "lab": 34,
+    "topic": "4 Istilah NAT Wajib Ujian CCNA: Inside Local vs Inside Global",
+    "en_q": "In 'show ip nat translations', what is the difference between Inside Local, Inside Global, Outside Local, and Outside Global?",
+    "id_q": "Pada 'show ip nat translations', apa perbedaan Inside Local, Inside Global, Outside Local, dan Outside Global?",
+    "answer": "Inside Local = IP privat asli kantor (192.168.1.4). Inside Global = IP publik samaran kantor di internet (12.12.12.3). Outside Global = IP publik asli server di internet (100.100.100.2). Outside Local = IP server luar yang terlihat dari LAN (umumnya sama dengan Outside Global).",
+    "trick": "Trik anti bingung: Inside = perangkat KITA, Outside = perangkat ORANG LAIN. Local = IP privat/dalam, Global = IP publik/internet!",
+    "vocab": [
+      ["inside local", "in-said lou-kel", "IP privat asli milik perangkat di LAN kantor kita"],
+      ["inside global", "in-said glou-bel", "IP publik yang mewakili perangkat kantor kita di internet"]
+    ]
   }
 ]
