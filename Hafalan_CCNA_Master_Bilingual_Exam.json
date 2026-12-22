@@ -755,5 +755,29 @@
       ["sequence number", "si-kwens nam-ber", "nomor urut baris ACL (10, 20, 30) untuk edit/hapus per baris"],
       ["production network", "pro-dak-syen net-werk", "jaringan operasional aktif di kantor yang tidak boleh downtime"]
     ]
+  },
+  {
+    "lab": 31,
+    "topic": "Blokir Akses Telnet/SSH di VTY Menggunakan 'access-class'",
+    "en_q": "Which command applies Standard ACL 1 to VTY lines 0 4 to restrict incoming Telnet/SSH management connections, and why is 'ip access-group' incorrect here?",
+    "id_q": "Perintah apa untuk memasang Standard ACL 1 pada line vty 0 4 guna membatasi akses remote Telnet/SSH masuk, dan mengapa 'ip access-group' salah di sini?",
+    "answer": "Di bawah 'line vty 0 4' wajib ketik 'access-class 1 in'. Perintah 'ip access-group' hanya berlaku di interface fisik (Fa0/0), sedangkan 'access-class' khusus untuk jalur remote VTY!",
+    "trick": "Anti tertukar seumur hidup: Interface (Gerbang kabel) = ip access-GROUP (G=Gerbang), Line VTY (Control remote) = access-CLASS (C=Control)!",
+    "vocab": [
+      ["access-class", "ek-ses klas", "perintah khusus memasang ACL di line vty (Telnet/SSH)"],
+      ["connection refused", "ko-nek-syen ri-fyuzd", "pesan penolakan saat Telnet/SSH diblokir ACL VTY"]
+    ]
+  },
+  {
+    "lab": 31,
+    "topic": "Dampak VTY ACL: Ping Tetap Jalan, Remote Ditolak (Troubleshooting NOC)",
+    "en_q": "When a host is blocked by a VTY 'access-class' ACL on a Cisco router, what happens when it tries to Telnet vs Ping the router?",
+    "id_q": "Saat sebuah host diblokir oleh ACL 'access-class' di VTY router Cisco, apa yang terjadi ketika host tersebut mencoba Telnet vs Ping ke router?",
+    "answer": "Telnet/SSH langsung ditolak dengan pesan '% Connection refused by remote host', tetapi Ping ICMP tetap REPLY normal karena ACL hanya dipasang di line vty (bukan di interface fisik).",
+    "trick": "Ilmu NOC kantor: Bisa di-Ping tapi SSH/Telnet 'Connection refused' = perangkat HIDUP! Cek apakah IP Jumpbox/laptop sudah masuk whitelist 'access-class' VTY!",
+    "vocab": [
+      ["VTY lines", "vi-ti-wai lains", "jalur terminal virtual (0 4) untuk remote Telnet/SSH"],
+      ["whitelist", "wait-list", "daftar IP khusus yang diizinkan masuk (permit)"]
+    ]
   }
 ]

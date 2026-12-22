@@ -29,5 +29,6 @@ Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41
 - [x] Lab 28 (Standard Access List — Skenario 1: Permit Host & Implicit Deny)
 - [x] Lab 29 (Standard Access List — Skenario 2: Wildcard 0.0.0.3, Permit Any & Top-Down)
 - [x] Lab 30 (Named Standard Access List — Case-Sensitive & Sequence Number)
-- [ ] Lab 31 – Lab 35 (ACL Telnet, Extended ACL 1–2, Static NAT, Dynamic NAT)
+- [x] Lab 31 (Standard ACL Blokir Telnet — `access-class` di `line vty 0 4`)
+- [ ] Lab 32 – Lab 35 (Extended ACL 1–2, Static NAT, Dynamic NAT)
 - [ ] Lab 36 – Lab 41 (NAT Overload, Port Forwarding, GRE Tunnel, HSRP, IPv6, WLC)
