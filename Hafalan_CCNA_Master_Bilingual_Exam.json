@@ -779,5 +779,29 @@
       ["VTY lines", "vi-ti-wai lains", "jalur terminal virtual (0 4) untuk remote Telnet/SSH"],
       ["whitelist", "wait-list", "daftar IP khusus yang diizinkan masuk (permit)"]
     ]
+  },
+  {
+    "lab": 32,
+    "topic": "Extended ACL (100–199): Blokir Protokol Spesifik (ICMP) & 'permit ip any any'",
+    "en_q": "Which Extended ACL commands block only ICMP (ping) from PC1 (192.168.1.2) to any destination while still allowing Telnet/HTTP and all traffic from PC2?",
+    "id_q": "Perintah Extended ACL apa untuk memblokir HANYA Ping (ICMP) dari PC1 (192.168.1.2) ke semua tujuan, namun tetap mengizinkan Telnet/HTTP dan seluruh trafik dari PC2?",
+    "answer": "access-list 100 deny icmp host 192.168.1.2 any → access-list 100 permit ip any any → interface fa0/0 → ip access-group 100 in.",
+    "trick": "Rumus Extended ACL (A-P-S-D): Aksi (deny) → Protokol (icmp) → Source (host 192.168.1.2) → Destination (any). Di bawahnya WAJIB 'permit ip any any' (2 kali 'any'!).",
+    "vocab": [
+      ["ICMP", "ai-si-em-pi", "protokol yang dipakai untuk perintah ping dan traceroute"],
+      ["granular filtering", "gre-nyu-ler fil-te-ring", "penyaringan trafik sangat detail sampai ke protokol & port"]
+    ]
+  },
+  {
+    "lab": 32,
+    "topic": "Penempatan Extended ACL (Closest to Source) & Gejala NOC",
+    "en_q": "Where should an Extended IPv4 ACL be placed according to Cisco best practices, and why might a server be unreachable via ping while web/Telnet still works?",
+    "id_q": "Di mana lokasi pemasangan terbaik (best practice) untuk Extended ACL, dan mengapa sebuah server bisa gagal di-ping namun akses Web/Telnet-nya tetap berjalan normal?",
+    "answer": "Extended ACL dipasang SEDEKAT MUNGKIN DENGAN SUMBER (Closest to Source, misal Fa0/0 in) agar trafik tak diinginkan langsung dibuang sejak awal. Server gagal ping tapi Web/Telnet hidup karena ACL/Firewall (Palo Alto) hanya memblokir protokol ICMP sementara TCP tetap di-permit.",
+    "trick": "Hafal pasangan kebalikan: Standard (1–99) = dekat TUJUAN, Extended (100–199) = dekat SUMBER!",
+    "vocab": [
+      ["closest to source", "klou-sest tu sors", "sedekat mungkin dengan pengirim (aturan Extended ACL)"],
+      ["protocol", "pro-to-kol", "jenis bahasa layanan jaringan (IP, ICMP, TCP, UDP)"]
+    ]
   }
 ]
