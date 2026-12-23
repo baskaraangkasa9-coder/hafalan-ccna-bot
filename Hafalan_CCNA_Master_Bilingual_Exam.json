@@ -851,5 +851,29 @@
       ["inside local", "in-said lou-kel", "IP privat asli milik perangkat di LAN kantor kita"],
       ["inside global", "in-said glou-bel", "IP publik yang mewakili perangkat kantor kita di internet"]
     ]
+  },
+  {
+    "lab": 35,
+    "topic": "Dynamic NAT: Jurus A-P-G (ACL + NAT Pool + Gabungkan)",
+    "en_q": "Which three global commands configure Dynamic NAT so LAN 192.168.1.0/24 dynamically borrows public IPs 12.12.12.3–12.12.12.4 (/29) from pool 'public'?",
+    "id_q": "3 perintah global apa untuk mengonfigurasi Dynamic NAT agar LAN 192.168.1.0/24 dapat meminjam IP publik 12.12.12.3–12.12.12.4 (/29) dari pool 'public'?",
+    "answer": "1) access-list 1 permit 192.168.1.0 0.0.0.255 → 2) ip nat pool public 12.12.12.3 12.12.12.4 netmask 255.255.255.248 → 3) ip nat inside source list 1 pool public (plus 'ip nat inside/outside' di interface!).",
+    "trick": "Jurus A-P-G: ACL (memilih IP LAN, bukan memblokir!) → Pool (stok IP publik, tanpa tanda kutip!) → Gabungkan ('list 1 pool public'). Tabel 'show ip nat translations' baru terisi SETELAH PC mengirim ping!",
+    "vocab": [
+      ["dynamic NAT", "dai-ne-mik net", "penerjemahan 1-ke-1 sementara dari kumpulan IP publik (pool)"],
+      ["NAT pool", "net pul", "rentang IP publik (awal s/d akhir) yang disediakan untuk dipinjam LAN"]
+    ]
+  },
+  {
+    "lab": 35,
+    "topic": "Kelemahan Dynamic NAT: Pool Exhaustion & Perintah 'clear ip nat translation *'",
+    "en_q": "What happens in Dynamic NAT when 3 internal hosts access the Internet simultaneously using a pool of only 2 public IPs, and which command clears active dynamic NAT entries?",
+    "id_q": "Apa yang terjadi pada Dynamic NAT jika 3 PC mengakses internet bersamaan padahal pool hanya punya 2 IP publik, dan perintah apa untuk membersihkan tabel NAT?",
+    "answer": "Terjadi NAT Pool Exhaustion: hanya 2 PC pertama yang berhasil (meminjam .3 dan .4), sedangkan PC ke-3 gagal/RTO sampai ada entri yang timeout. Untuk membersihkan tabel NAT gunakan: clear ip nat translation *.",
+    "trick": "Ingat di kantor NOC: Kalau link Astinet UP tapi cuma beberapa user pertama yang bisa internetan, cek apakah kena Pool Exhaustion (belum pakai NAT Overload/PAT)!",
+    "vocab": [
+      ["pool exhaustion", "pul ek-zos-cyen", "kondisi stok IP publik di NAT pool habis terpakai"],
+      ["first-come, first-served", "ferst-kam ferst-servd", "siapa cepat dia dapat (cara pinjam IP di Dynamic NAT)"]
+    ]
   }
 ]

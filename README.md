@@ -33,5 +33,5 @@ Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41
 - [x] Lab 32 (Extended ACL — Skenario 1: Blokir ICMP & `permit ip any any`)
 - [x] Lab 33 (Extended ACL — Skenario 2: Filter Port HTTPS `eq 443` & Port CCNA)
 - [x] Lab 34 (Static NAT — 1-to-1, Inside Local vs Inside Global)
-- [ ] Lab 35 (Dynamic NAT — NAT Pool)
+- [x] Lab 35 (Dynamic NAT — ACL + NAT Pool & Pool Exhaustion)
 - [ ] Lab 36 – Lab 41 (NAT Overload, Port Forwarding, GRE Tunnel, HSRP, IPv6, WLC)
