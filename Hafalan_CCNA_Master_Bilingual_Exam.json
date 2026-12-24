@@ -923,5 +923,29 @@
       ["static PAT", "ste-tik pat", "nama teknis lain dari Port Forwarding di Cisco IOS"],
       ["port translation", "port trens-lei-syen", "pengubahan nomor port luar (800) ke port dalam (80) saat diteruskan"]
     ]
+  },
+  {
+    "lab": 38,
+    "topic": "GRE Tunnel: Konfigurasi Wajib ('tunnel source', 'destination', & IP Tunnel)",
+    "en_q": "Which commands configure a GRE point-to-point tunnel on R1 toward R3 (23.23.23.3) with tunnel IP 13.13.13.1/24, and where must the static route for remote LAN 192.168.10.0/24 point?",
+    "id_q": "Perintah apa di R1 untuk membuat GRE Tunnel menuju R3 (23.23.23.3) dengan IP tunnel 13.13.13.1/24, dan ke mana next-hop rute statis LAN cabang 192.168.10.0/24 harus diarahkan?",
+    "answer": "interface tunnel 0 → tunnel source fa0/0 → tunnel destination 23.23.23.3 → ip address 13.13.13.1 255.255.255.0. Rute statis LAN cabang wajib diarahkan ke IP TUNNEL ujung seberang (13.13.13.3), bukan ke ISP!",
+    "trick": "Jurus T-S-D-I + R: Tunnel 0 → Source → Destination → IP tunnel → Route ke IP tunnel seberang! Buktinya saat 'tracert', Router ISP (R2) 'menghilang' (192.168.1.1 → 13.13.13.3 → 192.168.10.2)!",
+    "vocab": [
+      ["GRE (Generic Routing Encapsulation)", "ji-ar-i", "protokol terowongan virtual point-to-point (amplop di dalam amplop)"],
+      ["encapsulation", "en-kep-su-lei-syen", "pembungkusan paket LAN privat ke dalam header IP publik baru"]
+    ]
+  },
+  {
+    "lab": 38,
+    "topic": "Keamanan GRE Tunnel (Cleartext vs GRE over IPsec) & Multicast",
+    "en_q": "Does a standard GRE tunnel encrypt traffic by default, what overhead does it add, and why is GRE often combined with IPsec?",
+    "id_q": "Apakah GRE tunnel secara bawaan mengenkripsi data, berapa overhead yang ditambahkan, dan mengapa GRE sering digabungkan dengan IPsec?",
+    "answer": "TIDAK! GRE standar tidak mengenkripsi data (cleartext) dan menambah overhead 24 byte (20 byte IP + 4 byte GRE). GRE sering digabung dengan IPsec (GRE over IPsec) agar mendukung protokol multicast (OSPF/EIGRP) sekaligus terenkripsi aman!",
+    "trick": "Hafal 3 fakta ujian CCNA tentang GRE: 1) Tanpa enkripsi (pakai GRE over IPsec biar aman), 2) Overhead 24 byte, 3) Bisa lewatkan multicast OSPF/EIGRP & IPv6!",
+    "vocab": [
+      ["GRE over IPsec", "ji-ar-i ou-ver ai-pi-sek", "kombinasi GRE (dukung multicast/OSPF) + IPsec (enkripsi aman)"],
+      ["underlay", "an-der-lei", "jalur fisik/internet ISP di bawah tunnel yang wajib UP dulu"]
+    ]
   }
 ]
