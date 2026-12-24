@@ -899,5 +899,29 @@
       ["overload", "ou-ver-loud", "kata kunci wajib Cisco IOS untuk mengaktifkan PAT"],
       ["masquerade / DIPP", "mes-ke-reid / dip", "istilah PAT di MikroTik (masquerade) dan Palo Alto (DIPP)"]
     ]
+  },
+  {
+    "lab": 37,
+    "topic": "Port Forwarding / Static PAT ('ip nat inside source static tcp ...')",
+    "en_q": "Which Cisco IOS command forwards incoming TCP traffic on public IP 12.12.12.1 port 800 to internal web server 192.168.1.4 port 80?",
+    "id_q": "Perintah Cisco IOS apa untuk meneruskan trafik TCP masuk di IP publik 12.12.12.1 port 800 ke web server internal 192.168.1.4 port 80?",
+    "answer": "ip nat inside source static tcp 192.168.1.4 80 12.12.12.1 800 (urutan wajib: protokol → IP Privat + Port Dalam → IP Publik + Port Luar!).",
+    "trick": "Ingat rumus 6 bagian Port Forwarding: static + tcp + [PRIVAT 192.168.1.4] + [PORT DALAM 80] + [PUBLIK 12.12.12.1] + [PORT LUAR 800]! Di MikroTik namanya 'dst-nat', di Palo Alto namanya 'Destination NAT'!",
+    "vocab": [
+      ["port forwarding", "port for-war-ding", "penerusan 1 port spesifik di IP publik ke server & port internal"],
+      ["destination NAT (DNAT)", "des-ti-nei-syen net", "istilah Port Forwarding di MikroTik (dst-nat) dan Palo Alto"]
+    ]
+  },
+  {
+    "lab": 37,
+    "topic": "Keunggulan Port Forwarding vs Static NAT Biasa",
+    "en_q": "Why is Port Forwarding (Static PAT) preferred over 1-to-1 Static NAT when publishing internal services using only a single public IP address?",
+    "id_q": "Mengapa Port Forwarding (Static PAT) lebih disukai dibanding Static NAT 1-to-1 saat mempublikasikan layanan internal dengan hanya satu IP publik?",
+    "answer": "Karena lebih hemat IP publik (1 IP publik bisa dipakai untuk banyak server internal berbeda dengan membedakan nomor port luar) dan lebih aman karena hanya mengekspos port tertentu saja, bukan seluruh port server.",
+    "trick": "Ingat saat uji di browser luar: wajib tulis port-nya 'http://12.12.12.1:800' — kalau tanpa ':800' pasti gagal karena port 80 tidak dibuka!",
+    "vocab": [
+      ["static PAT", "ste-tik pat", "nama teknis lain dari Port Forwarding di Cisco IOS"],
+      ["port translation", "port trens-lei-syen", "pengubahan nomor port luar (800) ke port dalam (80) saat diteruskan"]
+    ]
   }
 ]
