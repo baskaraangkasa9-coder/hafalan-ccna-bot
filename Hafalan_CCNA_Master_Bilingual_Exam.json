@@ -875,5 +875,29 @@
       ["pool exhaustion", "pul ek-zos-cyen", "kondisi stok IP publik di NAT pool habis terpakai"],
       ["first-come, first-served", "ferst-kam ferst-servd", "siapa cepat dia dapat (cara pinjam IP di Dynamic NAT)"]
     ]
+  },
+  {
+    "lab": 36,
+    "topic": "NAT Overload / PAT (Many-to-One dengan Nomor Port)",
+    "en_q": "Which Cisco IOS command enables NAT Overload (PAT) so all hosts matched by ACL 1 share the single public IP of outside interface Fa0/1?",
+    "id_q": "Perintah Cisco IOS apa untuk mengaktifkan NAT Overload (PAT) agar seluruh host dari ACL 1 berbagi satu IP publik milik interface luar Fa0/1?",
+    "answer": "ip nat inside source list 1 interface fa0/1 overload (pastikan interface yang disebut adalah interface OUTSIDE dan WAJIB ada kata kunci 'overload' di ujung!).",
+    "trick": "Jurus A-I-O: ACL 1 → Interface OUTSIDE (fa0/1) → Overload! Tanpa kata 'overload', PAT tidak aktif! Di MikroTik namanya 'masquerade', di Palo Alto namanya 'DIPP'!",
+    "vocab": [
+      ["PAT (Port Address Translation)", "pi-ei-ti / pat", "nama resmi NAT Overload (banyak IP privat berbagi 1 IP publik lewat port)"],
+      ["many-to-one", "me-ni tu wan", "ribuan perangkat LAN berbagi satu alamat IP publik sekaligus"]
+    ]
+  },
+  {
+    "lab": 36,
+    "topic": "Perbandingan 3 Jenis NAT (Static vs Dynamic vs PAT/Overload)",
+    "en_q": "How does a router running PAT (NAT Overload) keep track of return traffic when PC0 (192.168.1.2), PC1 (.3), and Server1 (.4) all share public IP 12.12.12.1?",
+    "id_q": "Bagaimana cara router yang menjalankan PAT (NAT Overload) membedakan paket balasan untuk PC0 (.2), PC1 (.3), dan Server1 (.4) padahal ketiganya memakai IP publik yang sama (12.12.12.1)?",
+    "answer": "Router mencatat dan membedakan setiap sesi menggunakan nomor port sumber unik di tabel 'show ip nat translations' (misal 12.12.12.1:1028 untuk .3, 12.12.12.1:10 untuk .2, dan 12.12.12.1:1 untuk .4).",
+    "trick": "Ringkasan NAT: Static = 1-to-1 permanen (Server), Dynamic = 1-to-1 pinjam pool (bisa habis), PAT/Overload = Many-to-1 pakai port (dipakai 99% jaringan dunia: Orbit, IndiHome, Starlink, Palo Alto)!",
+    "vocab": [
+      ["overload", "ou-ver-loud", "kata kunci wajib Cisco IOS untuk mengaktifkan PAT"],
+      ["masquerade / DIPP", "mes-ke-reid / dip", "istilah PAT di MikroTik (masquerade) dan Palo Alto (DIPP)"]
+    ]
   }
 ]
