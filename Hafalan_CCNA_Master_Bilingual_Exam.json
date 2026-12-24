@@ -971,5 +971,29 @@
       ["virtual IP (VIP)", "ver-cu-el ai-pi", "IP gateway bersama (192.168.1.1) yang dipakai sebagai Default Gateway PC"],
       ["VRRP", "vi-ar-ar-pi", "Virtual Router Redundancy Protocol (standar terbuka kembaran HSRP)"]
     ]
+  },
+  {
+    "lab": 40,
+    "topic": "IPv6 Static Routing & Perintah Wajib 'ipv6 unicast-routing'",
+    "en_q": "Why must you run 'ipv6 unicast-routing' on Cisco routers, and what command configures an IPv6 static route on R1 toward 201:EF::/64 via next-hop 201:CD::2?",
+    "id_q": "Mengapa perintah 'ipv6 unicast-routing' wajib diketik di router Cisco, dan perintah apa di R1 untuk membuat static route IPv6 ke 201:EF::/64 melalui next-hop 201:CD::2?",
+    "answer": "Karena fitur routing IPv6 pada Cisco IOS MATI secara default sehingga wajib diaktifkan dengan 'ipv6 unicast-routing'. Perintah static route-nya: ipv6 route 201:EF::/64 201:CD::2. Cek tabel pakai 'show ipv6 route'.",
+    "trick": "Sama persis dengan IPv4, cukup tambah angka '6' (ipv6 address, ipv6 route, show ipv6 route) + WAJIB nyalakan saklar 'ipv6 unicast-routing' di semua router!",
+    "vocab": [
+      ["ipv6 unicast-routing", "ai-pi-vi-siks yu-ni-kest rau-ting", "perintah global wajib untuk mengaktifkan mesin routing IPv6 di Cisco"],
+      ["prefix length", "pri-fiks lengk", "pengganti subnet mask di IPv6 (standar LAN selalu /64)"]
+    ]
+  },
+  {
+    "lab": 40,
+    "topic": "3 Prefix IPv6 Wajib Ujian CCNA (Global, Unique Local, Link-Local)",
+    "en_q": "Identify the IPv6 address types for prefixes 2000::/3, FC00::/7, FE80::/10, and FF00::/8, and state how many times '::' can appear in one IPv6 address.",
+    "id_q": "Sebutkan jenis alamat IPv6 untuk prefix 2000::/3, FC00::/7, FE80::/10, dan FF00::/8, serta berapa kali tanda '::' boleh dipakai dalam satu alamat IPv6?",
+    "answer": "2000::/3 = Global Unicast (IP publik IPv6), FC00::/7 = Unique Local (IP privat IPv6), FE80::/10 = Link-Local (otomatis di tiap interface), FF00::/8 = Multicast (IPv6 tidak punya Broadcast!). Tanda '::' hanya boleh dipakai SATU KALI!",
+    "trick": "Hafal 4 Prefix IPv6: 2 = Publik (Global), FC = Privat (Unique Local), FE80 = Lokal 1 kabel (Link-Local), FF = Multicast (NO Broadcast di IPv6)!",
+    "vocab": [
+      ["link-local (FE80::/10)", "lingk lou-kel", "alamat IPv6 otomatis tiap port untuk komunikasi 1 segmen kabel"],
+      ["dual-stack", "du-el stek", "menjalankan IPv4 dan IPv6 bersamaan di perangkat jaringan"]
+    ]
   }
 ]

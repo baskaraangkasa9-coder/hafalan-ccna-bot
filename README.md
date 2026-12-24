@@ -38,4 +38,5 @@ Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41
 - [x] Lab 37 (Port Forwarding / Static PAT — `tcp 192.168.1.4 80 12.12.12.1 800`)
 - [x] Lab 38 (GRE Tunnel — `interface tunnel 0`, Encapsulation & GRE over IPsec)
 - [x] Lab 39 (HSRP — FHRP, Virtual IP, Priority 105, Preempt & VRRP)
-- [ ] Lab 40 – Lab 41 (IPv6 Static Routing, WLC)
+- [x] Lab 40 (IPv6 Static Routing — `ipv6 unicast-routing` & 4 Prefix IPv6)
+- [ ] Lab 41 (WLC — Wireless LAN Controller — FINAL LAB!)
