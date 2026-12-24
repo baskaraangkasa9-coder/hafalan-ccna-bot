@@ -947,5 +947,29 @@
       ["GRE over IPsec", "ji-ar-i ou-ver ai-pi-sek", "kombinasi GRE (dukung multicast/OSPF) + IPsec (enkripsi aman)"],
       ["underlay", "an-der-lei", "jalur fisik/internet ISP di bawah tunnel yang wajib UP dulu"]
     ]
+  },
+  {
+    "lab": 39,
+    "topic": "HSRP (FHRP): Virtual IP, Priority (Default 100), & Preempt",
+    "en_q": "Which commands on R1 (Fa0/1) configure HSRP Group 1 with Virtual IP 192.168.1.1, priority 105, and preemption so R1 becomes Active and reclaims the role after recovery?",
+    "id_q": "Perintah apa di R1 (Fa0/1) untuk membuat HSRP Grup 1 dengan Virtual IP 192.168.1.1, prioritas 105, dan fitur preempt agar R1 menjadi Active serta otomatis merebut balik takhta saat pulih?",
+    "answer": "interface fa0/1 → standby 1 ip 192.168.1.1 → standby 1 priority 105 → standby 1 preempt. Verifikasi menggunakan: show standby brief.",
+    "trick": "Jurus I-P-P: IP virtual → Priority (default 100, MAKIN TINGGI makin menang jadi Active — kebalikan STP!) → Preempt (wajib diketik agar bisa rebut balik kursi Active!).",
+    "vocab": [
+      ["FHRP (First Hop Redundancy Protocol)", "ef-eic-ar-pi", "keluarga protokol redundansi gateway (HSRP, VRRP, GLBP)"],
+      ["preempt", "pri-empt", "fitur agar router prioritas lebih tinggi merebut kembali status Active"]
+    ]
+  },
+  {
+    "lab": 39,
+    "topic": "HSRP vs VRRP, Timer Default (3s/10s), & Virtual MAC",
+    "en_q": "What are HSRP's default Hello/Hold timers, its Virtual MAC format (v1), and which open-standard protocol replaces HSRP in multi-vendor (Cisco + Huawei/MikroTik) networks?",
+    "id_q": "Berapa timer default Hello/Hold HSRP, apa format Virtual MAC HSRP v1, dan protokol open-standard apa pengganti HSRP di jaringan multi-vendor (Cisco + Huawei/MikroTik)?",
+    "answer": "Timer default HSRP: Hello = 3 detik, Hold = 10 detik. Virtual MAC v1 = 0000.0c07.acXX (grup 1 = ac01). Pengganti open-standard multi-vendor = VRRP (di Huawei dicek pakai 'display vrrp brief').",
+    "trick": "Ingat pasangan vendor: HSRP = Cisco Proprietary (show standby brief), VRRP = Open Standard multi-vendor (Huawei/Nokia/MikroTik), GLBP = Cisco dengan Load Balancing!",
+    "vocab": [
+      ["virtual IP (VIP)", "ver-cu-el ai-pi", "IP gateway bersama (192.168.1.1) yang dipakai sebagai Default Gateway PC"],
+      ["VRRP", "vi-ar-ar-pi", "Virtual Router Redundancy Protocol (standar terbuka kembaran HSRP)"]
+    ]
   }
 ]
