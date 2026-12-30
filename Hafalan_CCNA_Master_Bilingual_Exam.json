@@ -995,5 +995,29 @@
       ["link-local (FE80::/10)", "lingk lou-kel", "alamat IPv6 otomatis tiap port untuk komunikasi 1 segmen kabel"],
       ["dual-stack", "du-el stek", "menjalankan IPv4 dan IPv6 bersamaan di perangkat jaringan"]
     ]
+  },
+  {
+    "lab": 41,
+    "topic": "WLC (Wireless LAN Controller), Lightweight AP, & CAPWAP (UDP 5246/5247)",
+    "en_q": "What is the role of a Cisco WLC in a Split-MAC wireless architecture, and which protocol and UDP ports connect Lightweight APs to the WLC?",
+    "id_q": "Apa peran Cisco WLC dalam arsitektur wireless Split-MAC, serta protokol dan port UDP berapa yang menghubungkan Lightweight AP ke WLC?",
+    "answer": "WLC mengelola semua Lightweight AP (SSID, VLAN, keamanan WPA2/WPA3, roaming) secara terpusat menggunakan tunnel CAPWAP pada UDP port 5246 (Control) dan UDP port 5247 (Data).",
+    "trick": "Hafal port emas CCNA Wireless: CAPWAP = UDP 5246 (Kontrol) & 5247 (Data)! Di kapal DJBC konsepnya persis sama seperti UniFi Controller + UniFi AP!",
+    "vocab": [
+      ["CAPWAP", "kep-wep", "protokol terowongan penghubung Lightweight AP ke WLC (UDP 5246/5247)"],
+      ["Split-MAC", "split-mek", "pembagian tugas: AP urus sinyal radio, WLC urus manajemen/VLAN/security"]
+    ]
+  },
+  {
+    "lab": 41,
+    "topic": "DHCP Option 43, Trunk Native VLAN ke WLC, & Pemisahan SSID/VLAN",
+    "en_q": "What is the purpose of 'option 43 ip 192.168.10.2' in an MLS DHCP pool, and why must the switch port connected to a WLC be configured as a dot1q Trunk?",
+    "id_q": "Apa fungsi perintah 'option 43 ip 192.168.10.2' pada DHCP pool MLS, dan mengapa port switch menuju WLC wajib dikonfigurasi sebagai Trunk dot1q?",
+    "answer": "DHCP Option 43 memberi tahu Lightweight AP alamat IP WLC secara otomatis agar AP langsung join CAPWAP. Port MLS ke WLC wajib Trunk karena membawa banyak VLAN sekaligus (VLAN 10 MGMT, VLAN 20 STAFF, VLAN 30 GUEST) yang dipetakan ke Dynamic Interface & SSID berbeda!",
+    "trick": "Hafal 3 kunci WLC di MLS: 1) Port ke WLC = TRUNK + native vlan MGMT, 2) DHCP Pool MGMT = tambah 'option 43 ip <IP_WLC>', 3) Tiap SSID (Staff/Guest) dipetakan ke Dynamic Interface VLAN berbeda!",
+    "vocab": [
+      ["DHCP Option 43", "di-eic-si-pi op-syen for-ti tri", "opsi DHCP yang membisikkan alamat IP WLC ke Lightweight AP"],
+      ["WPA2-PSK (AES)", "da-bel-yu-pi-ei tu", "standar enkripsi keamanan Wi-Fi dengan Pre-Shared Key (AES)"]
+    ]
   }
 ]

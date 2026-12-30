@@ -39,4 +39,4 @@ Setiap kali selesai praktik 1 Lab baru di Cisco Packet Tracer (Lab 11 s/d Lab 41
 - [x] Lab 38 (GRE Tunnel — `interface tunnel 0`, Encapsulation & GRE over IPsec)
 - [x] Lab 39 (HSRP — FHRP, Virtual IP, Priority 105, Preempt & VRRP)
 - [x] Lab 40 (IPv6 Static Routing — `ipv6 unicast-routing` & 4 Prefix IPv6)
-- [ ] Lab 41 (WLC — Wireless LAN Controller — FINAL LAB!)
+- [x] Lab 41 (WLC — CAPWAP UDP 5246/5247, DHCP Option 43, Trunk & SSID/VLAN — **100% TAMAT SELURUH BUKU!**)
